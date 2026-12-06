@@ -58,6 +58,20 @@ const Map<String, dynamic> _vs2022Response = <String, dynamic>{
   },
 };
 
+// A minimum version of a response where a VS 2026 Build Tools installation was found.
+const Map<String, dynamic> _vs2026BuildToolsResponse = <String, dynamic>{
+  'installationPath': visualStudioPath,
+  'displayName': 'Visual Studio Build Tools 2026',
+  'installationVersion': '18.7.11925.98',
+  'isRebootRequired': false,
+  'isComplete': true,
+  'isLaunchable': true,
+  'isPrerelease': false,
+  'catalog': <String, dynamic>{
+    'productDisplayVersion': '18.7.3',
+  },
+};
+
 // A minimum version of a response where a Build Tools installation was found.
 const Map<String, dynamic> _defaultBuildToolsResponse = <String, dynamic>{
   'installationPath': visualStudioPath,
@@ -832,6 +846,28 @@ void main() {
       expect(visualStudio.libPath, equals(libPath));
       expect(visualStudio.linkPath, equals(linkPath));
       expect(visualStudio.vcvarsPath, equals(vcvarsPath));
+    });
+
+    testWithoutContext('properties return the right value for Visual Studio Build Tools 2026', () {
+      final VisualStudioFixture fixture = setUpVisualStudio();
+      final VisualStudio visualStudio = fixture.visualStudio;
+
+      setMockCompatibleVisualStudioInstallation(
+        null,
+        fixture.fileSystem,
+        fixture.processManager,
+      );
+      setMockCompatibleVisualStudioBuildToolsInstallation(
+        _vs2026BuildToolsResponse,
+        fixture.fileSystem,
+        fixture.processManager,
+      );
+
+      expect(visualStudio.isInstalled, true);
+      expect(visualStudio.isAtLeastMinimumVersion, true);
+      expect(visualStudio.hasNecessaryComponents, true);
+      expect(visualStudio.cmakePath, equals(cmakePath));
+      expect(visualStudio.cmakeGenerator, equals('Visual Studio 18 2026'));
     });
 
     testWithoutContext('Metadata is for compatible version when latest is missing components', () {
