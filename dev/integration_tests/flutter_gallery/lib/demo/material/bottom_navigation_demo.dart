@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class NavigationIconView {
   NavigationIconView({
@@ -16,12 +17,7 @@ class NavigationIconView {
   }) : _icon = icon,
        _color = color,
        _title = title,
-       item = BottomNavigationBarItem(
-         icon: icon,
-         activeIcon: activeIcon,
-         label: title,
-         backgroundColor: color,
-       ),
+       _activeIcon = activeIcon,
        controller = AnimationController(
          duration: kThemeAnimationDuration,
          vsync: vsync,
@@ -34,9 +30,19 @@ class NavigationIconView {
   final Widget _icon;
   final Color? _color;
   final String? _title;
-  final BottomNavigationBarItem item;
+  final Widget? _activeIcon;
   final AnimationController controller;
   late Animation<double> _animation;
+
+  /// The bottom navigation bar item, with its label translated for [context].
+  BottomNavigationBarItem item(BuildContext context) {
+    return BottomNavigationBarItem(
+      icon: _icon,
+      activeIcon: _activeIcon,
+      label: _title == null ? null : context.tr(_title),
+      backgroundColor: _color,
+    );
+  }
 
   FadeTransition transition(BottomNavigationBarType type, BuildContext context) {
     Color? iconColor;
@@ -66,7 +72,7 @@ class NavigationIconView {
             size: 120.0,
           ),
           child: Semantics(
-            label: 'Placeholder for $_title tab',
+            label: context.tr('Placeholder for {tab} tab', <String, Object?>{'tab': _title == null ? null : context.tr(_title)}),
             child: _icon,
           ),
         ),
@@ -193,7 +199,7 @@ class _BottomNavigationDemoState extends State<BottomNavigationDemo>
   Widget build(BuildContext context) {
     final BottomNavigationBar botNavBar = BottomNavigationBar(
       items: _navigationViews
-          .map<BottomNavigationBarItem>((NavigationIconView navigationView) => navigationView.item)
+          .map<BottomNavigationBarItem>((NavigationIconView navigationView) => navigationView.item(context))
           .toList(),
       currentIndex: _currentIndex,
       type: _type,
@@ -208,7 +214,7 @@ class _BottomNavigationDemoState extends State<BottomNavigationDemo>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bottom navigation'),
+        title: Text(context.tr('Bottom navigation')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(BottomNavigationDemo.routeName),
           PopupMenuButton<BottomNavigationBarType>(
@@ -218,13 +224,13 @@ class _BottomNavigationDemoState extends State<BottomNavigationDemo>
               });
             },
             itemBuilder: (BuildContext context) => <PopupMenuItem<BottomNavigationBarType>>[
-              const PopupMenuItem<BottomNavigationBarType>(
+              PopupMenuItem<BottomNavigationBarType>(
                 value: BottomNavigationBarType.fixed,
-                child: Text('Fixed'),
+                child: Text(context.tr('Fixed')),
               ),
-              const PopupMenuItem<BottomNavigationBarType>(
+              PopupMenuItem<BottomNavigationBarType>(
                 value: BottomNavigationBarType.shifting,
-                child: Text('Shifting'),
+                child: Text(context.tr('Shifting')),
               ),
             ],
           ),

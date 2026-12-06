@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 @visibleForTesting
 enum Location {
@@ -68,7 +69,7 @@ class DualHeaderWithHint extends StatelessWidget {
           child: Container(
             margin: const EdgeInsets.only(left: 24.0),
             child: _crossFade(
-              Text(value!, style: textTheme.bodySmall!.copyWith(fontSize: 15.0)),
+              Text(context.tr(value!), style: textTheme.bodySmall!.copyWith(fontSize: 15.0)),
               Text(hint!, style: textTheme.bodySmall!.copyWith(fontSize: 15.0)),
               showHint!,
             ),
@@ -123,7 +124,7 @@ class CollapsibleBody extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 8.0),
                 child: TextButton(
                   onPressed: onCancel,
-                  child: const Text('CANCEL', style: TextStyle(
+                  child: Text(context.tr('CANCEL'), style: const TextStyle(
                     color: Colors.black54,
                     fontSize: 15.0,
                     fontWeight: FontWeight.w500,
@@ -134,7 +135,7 @@ class CollapsibleBody extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 8.0),
                 child: TextButton(
                   onPressed: onSave,
-                  child: const Text('SAVE'),
+                  child: Text(context.tr('SAVE')),
                 ),
               ),
             ],
@@ -256,19 +257,19 @@ class _ExpansionPanelsDemoState extends State<ExpansionPanelsDemo> {
                         children: <Widget>[
                           RadioListTile<Location>(
                             value: Location.Bahamas,
-                            title: const Text('Bahamas'),
+                            title: Text(context.tr('Bahamas')),
                             groupValue: field.value,
                             onChanged: field.didChange,
                           ),
                           RadioListTile<Location>(
                             value: Location.Barbados,
-                            title: const Text('Barbados'),
+                            title: Text(context.tr('Barbados')),
                             groupValue: field.value,
                             onChanged: field.didChange,
                           ),
                           RadioListTile<Location>(
                             value: Location.Bermuda,
-                            title: const Text('Bermuda'),
+                            title: Text(context.tr('Bermuda')),
                             groupValue: field.value,
                             onChanged: field.didChange,
                           ),
@@ -331,7 +332,7 @@ class _ExpansionPanelsDemoState extends State<ExpansionPanelsDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Expansion panels'),
+        title: Text(context.tr('Expansion panels')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ExpansionPanelsDemo.routeName),
         ],

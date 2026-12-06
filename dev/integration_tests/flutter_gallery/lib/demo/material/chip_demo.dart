@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const List<String> _defaultMaterialsA = <String>[
   'poker',
@@ -124,7 +125,7 @@ class _ChipsTile extends StatelessWidget {
                 alignment: Alignment.center,
                 constraints: const BoxConstraints(minWidth: 48.0, minHeight: 48.0),
                 padding: const EdgeInsets.all(8.0),
-                child: Text('None', style: Theme.of(context).textTheme.bodySmall!.copyWith(fontStyle: FontStyle.italic)),
+                child: Text(context.tr('None'), style: Theme.of(context).textTheme.bodySmall!.copyWith(fontStyle: FontStyle.italic)),
               ),
             ),
         ],
@@ -219,7 +220,7 @@ class _ChipDemoState extends State<ChipDemo> {
     if (_selectedAction.isEmpty) {
       return '';
     }
-    final String value = _capitalize(_results[_selectedAction]!);
+    final String value = _capitalize(context.tr(_results[_selectedAction]!));
     return '$value!';
   }
 
@@ -230,7 +231,7 @@ class _ChipDemoState extends State<ChipDemo> {
       return Chip(
         key: ValueKey<String>(name),
         backgroundColor: _nameToColor(name, theme),
-        label: Text(_capitalize(name)),
+        label: Text(_capitalize(context.tr(name))),
         onDeleted: () {
           setState(() {
             _removeMaterial(name);
@@ -245,7 +246,7 @@ class _ChipDemoState extends State<ChipDemo> {
           avatar: CircleAvatar(
             backgroundImage: _nameToAvatar(name),
           ),
-          label: Text(_capitalize(name)),
+          label: Text(_capitalize(context.tr(name))),
           onDeleted: () {
             setState(() {
               _removeTool(name);
@@ -257,7 +258,7 @@ class _ChipDemoState extends State<ChipDemo> {
       return ChoiceChip(
         key: ValueKey<String>(name),
         backgroundColor: _nameToColor(name, theme),
-        label: Text(_capitalize(name)),
+        label: Text(_capitalize(context.tr(name))),
         selected: _selectedMaterial == name,
         onSelected: (bool value) {
           setState(() {
@@ -270,7 +271,7 @@ class _ChipDemoState extends State<ChipDemo> {
     final List<Widget> filterChips = _toolsB.map<Widget>((String name) {
       return FilterChip(
         key: ValueKey<String>(name),
-        label: Text(_capitalize(name)),
+        label: Text(_capitalize(context.tr(name))),
         selected: _toolsB.contains(name) && _selectedTools.contains(name),
         onSelected: !_toolsB.contains(name)
             ? null
@@ -296,7 +297,7 @@ class _ChipDemoState extends State<ChipDemo> {
 
     final List<Widget> actionChips = allowedActions.map<Widget>((String name) {
       return ActionChip(
-        label: Text(_capitalize(name)),
+        label: Text(_capitalize(context.tr(name))),
         onPressed: () {
           setState(() {
             _selectedAction = name;
@@ -307,11 +308,11 @@ class _ChipDemoState extends State<ChipDemo> {
 
     final List<Widget> tiles = <Widget>[
       const SizedBox(height: 8.0, width: 0.0),
-      _ChipsTile(label: 'Available Materials (Chip)', children: chips),
-      _ChipsTile(label: 'Available Tools (InputChip)', children: inputChips),
-      _ChipsTile(label: 'Choose a Material (ChoiceChip)', children: choiceChips),
-      _ChipsTile(label: 'Choose Tools (FilterChip)', children: filterChips),
-      _ChipsTile(label: 'Perform Allowed Action (ActionChip)', children: actionChips),
+      _ChipsTile(label: context.tr('Available Materials (Chip)'), children: chips),
+      _ChipsTile(label: context.tr('Available Tools (InputChip)'), children: inputChips),
+      _ChipsTile(label: context.tr('Choose a Material (ChoiceChip)'), children: choiceChips),
+      _ChipsTile(label: context.tr('Choose Tools (FilterChip)'), children: filterChips),
+      _ChipsTile(label: context.tr('Perform Allowed Action (ActionChip)'), children: actionChips),
       const Divider(),
       Padding(
         padding: const EdgeInsets.all(8.0),
@@ -326,7 +327,7 @@ class _ChipDemoState extends State<ChipDemo> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chips'),
+        title: Text(context.tr('Chips')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ChipDemo.routeName),
           IconButton(
@@ -335,7 +336,7 @@ class _ChipDemoState extends State<ChipDemo> {
                 _showShapeBorder = !_showShapeBorder;
               });
             },
-            icon: const Icon(Icons.vignette, semanticLabel: 'Update border shape'),
+            icon: Icon(Icons.vignette, semanticLabel: context.tr('Update border shape')),
           ),
         ],
       ),
@@ -356,7 +357,7 @@ class _ChipDemoState extends State<ChipDemo> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(_reset),
-        child: const Icon(Icons.refresh, semanticLabel: 'Reset chips'),
+        child: Icon(Icons.refresh, semanticLabel: context.tr('Reset chips')),
       ),
     );
   }

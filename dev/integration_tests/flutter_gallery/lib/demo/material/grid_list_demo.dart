@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum GridDemoTileStyle {
   imageOnly,
@@ -56,7 +57,7 @@ class _GridTitleText extends StatelessWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerLeft,
-      child: Text(text!),
+      child: Text(context.tr(text!)),
     );
   }
 }
@@ -171,7 +172,7 @@ class GridDemoPhotoItem extends StatelessWidget {
       builder: (BuildContext context) {
         return Scaffold(
           appBar: AppBar(
-            title: Text(photo.title!),
+            title: Text(context.tr(photo.title!)),
           ),
           body: SizedBox.expand(
             child: Hero(
@@ -187,7 +188,7 @@ class GridDemoPhotoItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget image = Semantics(
-      label: '${photo.title} - ${photo.caption}',
+      label: '${context.tr(photo.title!)} - ${context.tr(photo.caption!)}',
       child: GestureDetector(
         onTap: () { showPhoto(context); },
         child: Hero(
@@ -342,23 +343,23 @@ class GridListDemoState extends State<GridListDemo> {
     final Orientation orientation = MediaQuery.of(context).orientation;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Grid list'),
+        title: Text(context.tr('Grid list')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(GridListDemo.routeName),
           PopupMenuButton<GridDemoTileStyle>(
             onSelected: changeTileStyle,
             itemBuilder: (BuildContext context) => <PopupMenuItem<GridDemoTileStyle>>[
-              const PopupMenuItem<GridDemoTileStyle>(
+              PopupMenuItem<GridDemoTileStyle>(
                 value: GridDemoTileStyle.imageOnly,
-                child: Text('Image only'),
+                child: Text(context.tr('Image only')),
               ),
-              const PopupMenuItem<GridDemoTileStyle>(
+              PopupMenuItem<GridDemoTileStyle>(
                 value: GridDemoTileStyle.oneLine,
-                child: Text('One line'),
+                child: Text(context.tr('One line')),
               ),
-              const PopupMenuItem<GridDemoTileStyle>(
+              PopupMenuItem<GridDemoTileStyle>(
                 value: GridDemoTileStyle.twoLine,
-                child: Text('Two line'),
+                child: Text(context.tr('Two line')),
               ),
             ],
           ),

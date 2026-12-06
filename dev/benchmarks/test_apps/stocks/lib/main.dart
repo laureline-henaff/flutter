@@ -80,7 +80,7 @@ class StocksAppState extends State<StocksApp> {
       return true;
     }());
     return MaterialApp(
-      title: 'Stocks',
+      onGenerateTitle: (BuildContext context) => StockStrings.of(context).title,
       theme: theme,
       localizationsDelegates: StockStrings.localizationsDelegates,
       supportedLocales: StockStrings.supportedLocales,

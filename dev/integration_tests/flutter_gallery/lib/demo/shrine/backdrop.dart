@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'login.dart';
 
 const Cubic _kAccelerateCurve = Cubic(0.548, 0.0, 0.757, 0.464);
@@ -348,7 +349,7 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
       ),
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.search, semanticLabel: 'login'),
+          icon: Icon(Icons.search, semanticLabel: context.tr('login')),
           onPressed: () {
             Navigator.push<void>(
               context,
@@ -357,7 +358,7 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
           },
         ),
         IconButton(
-          icon: const Icon(Icons.tune, semanticLabel: 'login'),
+          icon: Icon(Icons.tune, semanticLabel: context.tr('login')),
           onPressed: () {
             Navigator.push<void>(
               context,

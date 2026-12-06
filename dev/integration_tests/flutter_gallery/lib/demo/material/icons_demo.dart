@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class IconsDemo extends StatefulWidget {
   const IconsDemo({super.key});
@@ -52,7 +53,7 @@ class IconsDemoState extends State<IconsDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Icons'),
+        title: Text(context.tr('Icons')),
         actions: <Widget>[MaterialDemoDocumentationButton(IconsDemo.routeName)],
       ),
       body: IconTheme(

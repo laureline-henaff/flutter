@@ -7,6 +7,7 @@ import 'dart:math' show Random;
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoRefreshControlDemo extends StatefulWidget {
   const CupertinoRefreshControlDemo({super.key});
@@ -56,7 +57,7 @@ class _CupertinoRefreshControlDemoState extends State<CupertinoRefreshControlDem
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: <Widget>[
             CupertinoSliverNavigationBar(
-              largeTitle: const Text('Refresh'),
+              largeTitle: Text(context.tr('Refresh')),
               // We're specifying a back label here because the previous page
               // is a Material page. CupertinoPageRoutes could auto-populate
               // these back labels.

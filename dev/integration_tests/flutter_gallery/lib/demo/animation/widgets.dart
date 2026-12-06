@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'sections.dart';
 
 const double kSectionIndicatorWidth = 32.0;
@@ -17,7 +18,7 @@ class SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: section.title,
+      label: section.title == null ? null : context.tr(section.title!),
       button: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -79,9 +80,9 @@ class SectionTitle extends StatelessWidget {
             children: <Widget>[
               Positioned(
                 top: 4.0,
-                child: Text(section.title!, style: sectionTitleShadowStyle),
+                child: Text(context.tr(section.title!), style: sectionTitleShadowStyle),
               ),
-              Text(section.title!, style: sectionTitleStyle),
+              Text(context.tr(section.title!), style: sectionTitleStyle),
             ],
           ),
         ),
@@ -144,8 +145,8 @@ class SectionDetailView extends StatelessWidget {
       );
     } else {
       item = ListTile(
-        title: Text(detail.title!),
-        subtitle: Text(detail.subtitle!),
+        title: Text(context.tr(detail.title!)),
+        subtitle: Text(context.tr(detail.subtitle!)),
         leading: SizedBox(width: 32.0, height: 32.0, child: image),
       );
     }

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _elevatedText =
     'Elevated buttons add dimension to mostly flat layouts. They emphasize '
@@ -105,11 +106,11 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
     ];
 
     return TabbedComponentDemoScaffold(
-      title: 'Buttons',
+      title: context.tr('Buttons'),
       demos: demos,
       actions: <Widget>[
         IconButton(
-          icon: const Icon(Icons.sentiment_very_satisfied, semanticLabel: 'Update shape'),
+          icon: Icon(Icons.sentiment_very_satisfied, semanticLabel: context.tr('Update shape')),
           onPressed: () {
             setState(() {
               _buttonShape = _buttonShape == null ? const StadiumBorder() : null;
@@ -133,14 +134,14 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
             children: <Widget>[
               ElevatedButton(
                 style: style,
-                child: const Text('ELEVATED BUTTON', semanticsLabel: 'ELEVATED BUTTON 1'),
+                child: Text(context.tr('ELEVATED BUTTON'), semanticsLabel: context.tr('ELEVATED BUTTON 1')),
                 onPressed: () {
                   // Perform some action
                 },
               ),
-              const ElevatedButton(
+              ElevatedButton(
                 onPressed: null,
-                child: Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 1'),
+                child: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 1')),
               ),
             ],
           ),
@@ -151,7 +152,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               ElevatedButton.icon(
                 style: style,
                 icon: const Icon(Icons.add, size: 18.0),
-                label: const Text('ELEVATED BUTTON', semanticsLabel: 'ELEVATED BUTTON 2'),
+                label: Text(context.tr('ELEVATED BUTTON'), semanticsLabel: context.tr('ELEVATED BUTTON 2')),
                 onPressed: () {
                   // Perform some action
                 },
@@ -159,7 +160,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               ElevatedButton.icon(
                 style: style,
                 icon: const Icon(Icons.add, size: 18.0),
-                label: const Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 2'),
+                label: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 2')),
                 onPressed: () {},
               ),
             ],
@@ -182,14 +183,14 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
             children: <Widget>[
               TextButton(
                 style: style,
-                child: const Text('TEXT BUTTON', semanticsLabel: 'TEXT BUTTON 1'),
+                child: Text(context.tr('TEXT BUTTON'), semanticsLabel: context.tr('TEXT BUTTON 1')),
                 onPressed: () {
                   // Perform some action
                 },
               ),
-              const TextButton(
+              TextButton(
                 onPressed: null,
-                child: Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 3',),
+                child: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 3'),),
               ),
             ],
           ),
@@ -199,7 +200,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               TextButton.icon(
                 style: style,
                 icon: const Icon(Icons.add_circle_outline, size: 18.0),
-                label: const Text('TEXT BUTTON', semanticsLabel: 'TEXT BUTTON 2'),
+                label: Text(context.tr('TEXT BUTTON'), semanticsLabel: context.tr('TEXT BUTTON 2')),
                 onPressed: () {
                   // Perform some action
                 },
@@ -207,7 +208,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               TextButton.icon(
                 style: style,
                 icon: const Icon(Icons.add_circle_outline, size: 18.0),
-                label: const Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 4'),
+                label: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 4')),
                 onPressed: () {},
               ),
             ],
@@ -230,7 +231,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
             children: <Widget>[
               OutlinedButton(
                 style: style,
-                child: const Text('OUTLINED BUTTON', semanticsLabel: 'OUTLINED BUTTON 1'),
+                child: Text(context.tr('OUTLINED BUTTON'), semanticsLabel: context.tr('OUTLINED BUTTON 1')),
                 onPressed: () {
                   // Perform some action
                 },
@@ -238,7 +239,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               OutlinedButton(
                 style: style,
                 onPressed: null,
-                child: const Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 5'),
+                child: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 5')),
               ),
             ],
           ),
@@ -249,14 +250,14 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               OutlinedButton.icon(
                 style: style,
                 icon: const Icon(Icons.add, size: 18.0),
-                label: const Text('OUTLINED BUTTON', semanticsLabel: 'OUTLINED BUTTON 2'),
+                label: Text(context.tr('OUTLINED BUTTON'), semanticsLabel: context.tr('OUTLINED BUTTON 2')),
                 onPressed: () {
                   // Perform some action
                 },
               ),
               OutlinedButton.icon(
                 icon: const Icon(Icons.add, size: 18.0),
-                label: const Text('DISABLED', semanticsLabel: 'DISABLED BUTTON 6'),
+                label: Text(context.tr('DISABLED'), semanticsLabel: context.tr('DISABLED BUTTON 6')),
                 onPressed: null,
               ),
             ],
@@ -277,7 +278,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
       child: Column(
         children: <Widget>[
           ListTile(
-            title: const Text('Simple dropdown:'),
+            title: Text(context.tr('Simple dropdown:')),
             trailing: DropdownButton<String>(
               value: dropdown1Value,
               onChanged: (String? newValue) {
@@ -288,7 +289,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               items: <String>['One', 'Two', 'Free', 'Four'].map<DropdownMenuItem<String>>((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Text(value),
+                  child: Text(context.tr(value)),
                 );
               }).toList(),
             ),
@@ -297,10 +298,10 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
             height: 24.0,
           ),
           ListTile(
-            title: const Text('Dropdown with a hint:'),
+            title: Text(context.tr('Dropdown with a hint:')),
             trailing: DropdownButton<String>(
               value: dropdown2Value,
-              hint: const Text('Choose'),
+              hint: Text(context.tr('Choose')),
               onChanged: (String? newValue) {
                 setState(() {
                   dropdown2Value = newValue;
@@ -309,7 +310,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
               items: <String>['One', 'Two', 'Free', 'Four'].map<DropdownMenuItem<String>>((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Text(value),
+                  child: Text(context.tr(value)),
                 );
               }).toList(),
             ),
@@ -318,7 +319,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
             height: 24.0,
           ),
           ListTile(
-            title: const Text('Scrollable dropdown:'),
+            title: Text(context.tr('Scrollable dropdown:')),
             trailing: DropdownButton<String>(
               value: dropdown3Value,
               onChanged: (String? newValue) {
@@ -333,7 +334,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
                 .map<DropdownMenuItem<String>>((String value) {
                   return DropdownMenuItem<String>(
                     value: value,
-                    child: Text(value),
+                    child: Text(context.tr(value)),
                   );
                 })
                 .toList(),
@@ -353,19 +354,19 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.thumb_up,
-              semanticLabel: 'Thumbs up',
+              semanticLabel: context.tr('Thumbs up'),
             ),
             onPressed: () {
               setState(() => iconButtonToggle = !iconButtonToggle);
             },
             color: iconButtonToggle ? Theme.of(context).primaryColor : null,
           ),
-          const IconButton(
+          IconButton(
             icon: Icon(
               Icons.thumb_up,
-              semanticLabel: 'Thumbs not up',
+              semanticLabel: context.tr('Thumbs not up'),
             ),
             onPressed: null,
           ),
@@ -380,7 +381,7 @@ class _ButtonsDemoState extends State<ButtonsDemo> {
     return Align(
       alignment: const Alignment(0.0, -0.2),
       child: FloatingActionButton(
-        tooltip: 'floating action button',
+        tooltip: context.tr('floating action button'),
         child: const Icon(Icons.add),
         onPressed: () {
           // Perform some action

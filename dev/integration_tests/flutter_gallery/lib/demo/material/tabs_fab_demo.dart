@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _explanatoryText =
   "When the Scaffold's floating action button changes, the new button fades and "
@@ -78,7 +79,7 @@ class _TabsFabDemoState extends State<TabsFabDemo> with SingleTickerProviderStat
         ),
         child: Padding(
           padding: const EdgeInsets.all(32.0),
-          child: Text(_explanatoryText, style: Theme.of(context).textTheme.titleMedium),
+          child: Text(context.tr(_explanatoryText), style: Theme.of(context).textTheme.titleMedium),
         ),
       );
     });
@@ -92,7 +93,7 @@ class _TabsFabDemoState extends State<TabsFabDemo> with SingleTickerProviderStat
           padding: const EdgeInsets.fromLTRB(48.0, 48.0, 48.0, 96.0),
           child: Card(
             child: Center(
-              child: Text(page.label!,
+              child: Text(context.tr(page.label!),
                 style: TextStyle(
                   color: page.labelColor,
                   fontSize: 32.0,
@@ -114,17 +115,17 @@ class _TabsFabDemoState extends State<TabsFabDemo> with SingleTickerProviderStat
     if (_extendedButtons) {
       return FloatingActionButton.extended(
         key: ValueKey<Key>(page.fabKey),
-        tooltip: 'Show explanation',
+        tooltip: context.tr('Show explanation'),
         backgroundColor: page.fabColor,
         icon: page.fabIcon,
-        label: Text(page.label!.toUpperCase()),
+        label: Text(context.tr(page.label!).toUpperCase()),
         onPressed: _showExplanatoryText,
       );
     }
 
     return FloatingActionButton(
       key: page.fabKey,
-      tooltip: 'Show explanation',
+      tooltip: context.tr('Show explanation'),
       backgroundColor: page.fabColor,
       onPressed: _showExplanatoryText,
       child: page.fabIcon,
@@ -136,15 +137,15 @@ class _TabsFabDemoState extends State<TabsFabDemo> with SingleTickerProviderStat
     return Scaffold(
       key: _scaffoldKey,
       appBar: AppBar(
-        title: const Text('FAB per tab'),
+        title: Text(context.tr('FAB per tab')),
         bottom: TabBar(
           controller: _controller,
-          tabs: _allPages.map<Widget>((_Page page) => Tab(text: page.label!.toUpperCase())).toList(),
+          tabs: _allPages.map<Widget>((_Page page) => Tab(text: context.tr(page.label!).toUpperCase())).toList(),
         ),
         actions: <Widget>[
           MaterialDemoDocumentationButton(TabsFabDemo.routeName),
           IconButton(
-            icon: const Icon(Icons.sentiment_very_satisfied, semanticLabel: 'Toggle extended buttons'),
+            icon: Icon(Icons.sentiment_very_satisfied, semanticLabel: context.tr('Toggle extended buttons')),
             onPressed: () {
               setState(() {
                 _extendedButtons = !_extendedButtons;

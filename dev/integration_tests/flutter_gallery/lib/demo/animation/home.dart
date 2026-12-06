@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'sections.dart';
 import 'widgets.dart';
 
@@ -615,7 +616,7 @@ class _AnimationDemoHomeState extends State<AnimationDemoHome> {
                 bottom: false,
                 child: IconButton(
                   icon: const BackButtonIcon(),
-                  tooltip: 'Back',
+                  tooltip: context.tr('Back'),
                   onPressed: () {
                     _handleBackButton(appBarMidScrollOffset);
                   },

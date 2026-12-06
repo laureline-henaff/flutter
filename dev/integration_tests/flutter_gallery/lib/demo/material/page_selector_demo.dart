@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class _PageSelector extends StatelessWidget {
   const _PageSelector({ this.icons });
@@ -36,14 +37,14 @@ class _PageSelector extends StatelessWidget {
                   icon: const Icon(Icons.chevron_left),
                   color: color,
                   onPressed: () { _handleArrowButtonPress(context, -1); },
-                  tooltip: 'Page back',
+                  tooltip: context.tr('Page back'),
                 ),
                 TabPageSelector(controller: controller),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
                   color: color,
                   onPressed: () { _handleArrowButtonPress(context, 1); },
-                  tooltip: 'Page forward',
+                  tooltip: context.tr('Page forward'),
                 ),
               ],
             ),
@@ -91,7 +92,7 @@ class PageSelectorDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Page selector'),
+        title: Text(context.tr('Page selector')),
         actions: <Widget>[MaterialDemoDocumentationButton(routeName)],
       ),
       body: DefaultTabController(

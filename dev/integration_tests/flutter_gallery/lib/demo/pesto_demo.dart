@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import '../l10n/gallery_localizations.dart';
 
 class PestoDemo extends StatelessWidget {
   const PestoDemo({ super.key });
@@ -81,8 +82,8 @@ class _RecipeGridPageState extends State<RecipeGridPage> {
         floatingActionButton: FloatingActionButton(
           backgroundColor: Colors.redAccent,
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('Not supported.'),
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(context.tr('Not supported.')),
             ));
           },
           child: const Icon(Icons.edit),
@@ -105,10 +106,10 @@ class _RecipeGridPageState extends State<RecipeGridPage> {
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.search),
-          tooltip: 'Search',
+          tooltip: context.tr('Search'),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('Not supported.'),
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(context.tr('Not supported.')),
             ));
           },
         ),
@@ -235,7 +236,7 @@ class _PestoLogoState extends State<PestoLogo> {
                 rect: _textRectTween.lerp(widget.t!)!,
                 child: Opacity(
                   opacity: _textOpacity.transform(widget.t!),
-                  child: Text('PESTO', style: titleStyle, textAlign: TextAlign.center),
+                  child: Text(context.tr('PESTO'), style: titleStyle, textAlign: TextAlign.center),
                 ),
               ),
             ],
@@ -272,7 +273,7 @@ class RecipeCard extends StatelessWidget {
                   recipe!.imagePath!,
                   package: recipe!.imagePackage,
                   fit: BoxFit.cover,
-                  semanticLabel: recipe!.name,
+                  semanticLabel: context.tr(recipe!.name!),
                 ),
               ),
             ),
@@ -293,7 +294,7 @@ class RecipeCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
-                        Text(recipe!.name!, style: titleStyle, softWrap: false, overflow: TextOverflow.ellipsis),
+                        Text(context.tr(recipe!.name!), style: titleStyle, softWrap: false, overflow: TextOverflow.ellipsis),
                         Text(recipe!.author!, style: authorStyle),
                       ],
                     ),
@@ -411,7 +412,7 @@ class _RecipePageState extends State<RecipePage> {
             padding: const EdgeInsets.only(right: 24.0),
             child: Icon(icon, color: Colors.black54),
           ),
-          Text(label, style: menuItemStyle),
+          Text(context.tr(label), style: menuItemStyle),
         ],
       ),
     );
@@ -468,7 +469,7 @@ class RecipeSheet extends StatelessWidget {
                   ),
                   TableCell(
                     verticalAlignment: TableCellVerticalAlignment.middle,
-                    child: Text(recipe!.name!, style: titleStyle),
+                    child: Text(context.tr(recipe!.name!), style: titleStyle),
                   ),
                 ]
               ),
@@ -477,7 +478,7 @@ class RecipeSheet extends StatelessWidget {
                   const SizedBox(),
                   Padding(
                     padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
-                    child: Text(recipe!.description!, style: descriptionStyle),
+                    child: Text(context.tr(recipe!.description!), style: descriptionStyle),
                   ),
                 ]
               ),
@@ -486,24 +487,24 @@ class RecipeSheet extends StatelessWidget {
                   const SizedBox(),
                   Padding(
                     padding: const EdgeInsets.only(top: 24.0, bottom: 4.0),
-                    child: Text('Ingredients', style: headingStyle),
+                    child: Text(context.tr('Ingredients'), style: headingStyle),
                   ),
                 ]
               ),
               ...recipe!.ingredients!.map<TableRow>((RecipeIngredient ingredient) {
-                return _buildItemRow(ingredient.amount!, ingredient.description!);
+                return _buildItemRow(context.tr(ingredient.amount!), context.tr(ingredient.description!));
               }),
               TableRow(
                 children: <Widget>[
                   const SizedBox(),
                   Padding(
                     padding: const EdgeInsets.only(top: 24.0, bottom: 4.0),
-                    child: Text('Steps', style: headingStyle),
+                    child: Text(context.tr('Steps'), style: headingStyle),
                   ),
                 ]
               ),
               ...recipe!.steps!.map<TableRow>((RecipeStep step) {
-                return _buildItemRow(step.duration ?? '', step.description!);
+                return _buildItemRow(context.tr(step.duration ?? ''), context.tr(step.description!));
               }),
             ],
           ),

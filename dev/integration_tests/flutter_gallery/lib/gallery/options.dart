@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../l10n/gallery_localizations.dart';
 import 'about.dart';
 import 'scales.dart';
 
@@ -136,7 +137,7 @@ class _BooleanItem extends StatelessWidget {
     return _OptionsItem(
       child: Row(
         children: <Widget>[
-          Expanded(child: Text(title)),
+          Expanded(child: Text(context.tr(title))),
           Switch(
             key: switchKey,
             value: value,
@@ -161,7 +162,7 @@ class _ActionItem extends StatelessWidget {
     return _OptionsItem(
       child: _TextButton(
         onPressed: onTap,
-        child: Text(text),
+        child: Text(context.tr(text)),
       ),
     );
   }
@@ -205,7 +206,7 @@ class _Heading extends StatelessWidget {
         ),
         child: Semantics(
           header: true,
-          child: Text(text),
+          child: Text(context.tr(text)),
         ),
       ),
     );
@@ -233,9 +234,9 @@ class _ThemeModeItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Theme'),
+                Text(context.tr('Theme')),
                 Text(
-                  modeLabels[options!.themeMode!]!,
+                  context.tr(modeLabels[options!.themeMode!]!),
                   style: Theme.of(context).primaryTextTheme.bodyMedium,
                 ),
               ],
@@ -249,7 +250,7 @@ class _ThemeModeItem extends StatelessWidget {
               return ThemeMode.values.map<PopupMenuItem<ThemeMode>>((ThemeMode mode) {
                 return PopupMenuItem<ThemeMode>(
                   value: mode,
-                  child: Text(modeLabels[mode]!),
+                  child: Text(context.tr(modeLabels[mode]!)),
                 );
               }).toList();
             },
@@ -280,9 +281,9 @@ class _TextScaleFactorItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Text size'),
+                Text(context.tr('Text size')),
                 Text(
-                  options!.textScaleFactor!.label,
+                  context.tr(options!.textScaleFactor!.label),
                   style: Theme.of(context).primaryTextTheme.bodyMedium,
                 ),
               ],
@@ -295,7 +296,7 @@ class _TextScaleFactorItem extends StatelessWidget {
               return kAllGalleryTextScaleValues.map<PopupMenuItem<GalleryTextScaleValue>>((GalleryTextScaleValue scaleValue) {
                 return PopupMenuItem<GalleryTextScaleValue>(
                   value: scaleValue,
-                  child: Text(scaleValue.label),
+                  child: Text(context.tr(scaleValue.label)),
                 );
               }).toList();
             },
@@ -326,9 +327,9 @@ class _VisualDensityItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Visual density'),
+                Text(context.tr('Visual density')),
                 Text(
-                  options!.visualDensity!.label,
+                  context.tr(options!.visualDensity!.label),
                   style: Theme.of(context).primaryTextTheme.bodyMedium,
                 ),
               ],
@@ -341,7 +342,7 @@ class _VisualDensityItem extends StatelessWidget {
               return kAllGalleryVisualDensityValues.map<PopupMenuItem<GalleryVisualDensityValue>>((GalleryVisualDensityValue densityValue) {
                 return PopupMenuItem<GalleryVisualDensityValue>(
                   value: densityValue,
-                  child: Text(densityValue.label),
+                  child: Text(context.tr(densityValue.label)),
                 );
               }).toList();
             },
@@ -429,9 +430,9 @@ class _PlatformItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Platform mechanics'),
+                Text(context.tr('Platform mechanics')),
                  Text(
-                   _platformLabel(options!.platform!),
+                   context.tr(_platformLabel(options!.platform!)),
                    style: Theme.of(context).primaryTextTheme.bodyMedium,
                  ),
               ],
@@ -444,7 +445,7 @@ class _PlatformItem extends StatelessWidget {
               return TargetPlatform.values.map((TargetPlatform platform) {
                 return PopupMenuItem<TargetPlatform>(
                   value: platform,
-                  child: Text(_platformLabel(platform)),
+                  child: Text(context.tr(_platformLabel(platform))),
                 );
               }).toList();
             },

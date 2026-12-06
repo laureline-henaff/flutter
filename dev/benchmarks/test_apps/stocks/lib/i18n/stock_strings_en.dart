@@ -21,6 +21,118 @@ class StockStringsEn extends StockStrings {
 
   @override
   String get portfolio => 'PORTFOLIO';
+
+  @override
+  String get notImplementedTitle => 'Not Implemented';
+
+  @override
+  String get notImplementedMessage => 'This feature has not yet been implemented.';
+
+  @override
+  String get dumpAppToConsoleButton => 'DUMP APP TO CONSOLE';
+
+  @override
+  String get ohWell => 'OH WELL';
+
+  @override
+  String get stockList => 'Stock List';
+
+  @override
+  String get accountBalance => 'Account Balance';
+
+  @override
+  String get dumpAppToConsole => 'Dump App to Console';
+
+  @override
+  String get optimistic => 'Optimistic';
+
+  @override
+  String get pessimistic => 'Pessimistic';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get autorefresh => 'Autorefresh';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get increaseAnimationSpeed => 'Increase animation speed';
+
+  @override
+  String get decreaseAnimationSpeed => 'Decrease animation speed';
+
+  @override
+  String purchasedStock(String symbol, String price) {
+    return 'Purchased $symbol for $price';
+  }
+
+  @override
+  String get buyMore => 'BUY MORE';
+
+  @override
+  String get searchStocks => 'Search stocks';
+
+  @override
+  String get createCompany => 'Create company';
+
+  @override
+  String get companyName => 'Company Name';
+
+  @override
+  String get demoNotComplete => '(This demo is not yet complete.)';
+
+  @override
+  String get changeModeTitle => 'Change mode?';
+
+  @override
+  String get optimisticModeWarning => 'Optimistic mode means everything is awesome. Are you sure you can handle that?';
+
+  @override
+  String get noThanks => 'NO THANKS';
+
+  @override
+  String get agree => 'AGREE';
+
+  @override
+  String get everythingIsAwesome => 'Everything is awesome';
+
+  @override
+  String get backUpToCloud => 'Back up stock list to the cloud';
+
+  @override
+  String get showPerformanceOverlay => 'Show rendering performance overlay';
+
+  @override
+  String get showSemanticsOverlay => 'Show semantics overlay';
+
+  @override
+  String get lastSale => 'Last Sale';
+
+  @override
+  String get marketCap => 'Market Cap';
+
+  @override
+  String get pricesDelayedPrefix => 'Prices may be delayed by ';
+
+  @override
+  String get pricesDelayedEmphasis => 'several';
+
+  @override
+  String get pricesDelayedSuffix => ' years.';
+
+  @override
+  String symbolNotFound(String symbol) {
+    return '$symbol not found';
+  }
 }
 
 /// The translations for English, as used in the United States (`en_US`).

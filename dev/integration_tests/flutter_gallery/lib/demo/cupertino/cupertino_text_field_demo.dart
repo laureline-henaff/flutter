@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/cupertino.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoTextFieldDemo extends StatefulWidget {
   const CupertinoTextFieldDemo({super.key});
@@ -23,14 +24,19 @@ class _CupertinoTextFieldDemoState extends State<CupertinoTextFieldDemo> {
   void initState() {
     super.initState();
     _chatTextController = TextEditingController();
-    _locationTextController = TextEditingController(text: 'Montreal, Canada');
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _locationTextController ??= TextEditingController(text: context.tr('Montreal, Canada'));
   }
 
   Widget _buildChatTextField() {
     return CupertinoTextField(
       controller: _chatTextController,
       textCapitalization: TextCapitalization.sentences,
-      placeholder: 'Text Message',
+      placeholder: context.tr('Text Message'),
       decoration: BoxDecoration(
         border: Border.all(
           width: 0.0,
@@ -61,38 +67,38 @@ class _CupertinoTextFieldDemoState extends State<CupertinoTextFieldDemo> {
   }
 
   Widget _buildNameField() {
-    return const CupertinoTextField(
-      prefix: Icon(
+    return CupertinoTextField(
+      prefix: const Icon(
         CupertinoIcons.person_fill,
         color: CupertinoColors.lightBackgroundGray,
         size: 28.0,
       ),
-      padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
       clearButtonMode: OverlayVisibilityMode.editing,
       textCapitalization: TextCapitalization.words,
       autocorrect: false,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(width: 0.0, color: CupertinoColors.inactiveGray)),
       ),
-      placeholder: 'Name',
+      placeholder: context.tr('Name'),
     );
   }
 
   Widget _buildEmailField() {
-    return const CupertinoTextField(
-      prefix: Icon(
+    return CupertinoTextField(
+      prefix: const Icon(
         CupertinoIcons.envelope_fill,
         color: CupertinoColors.lightBackgroundGray,
         size: 26,
       ),
-      padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
       clearButtonMode: OverlayVisibilityMode.editing,
       keyboardType: TextInputType.emailAddress,
       autocorrect: false,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(width: 0.0, color: CupertinoColors.inactiveGray)),
       ),
-      placeholder: 'Email',
+      placeholder: context.tr('Email'),
     );
   }
 
@@ -110,32 +116,32 @@ class _CupertinoTextFieldDemoState extends State<CupertinoTextFieldDemo> {
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(width: 0.0, color: CupertinoColors.inactiveGray)),
       ),
-      placeholder: 'Location',
+      placeholder: context.tr('Location'),
     );
   }
 
   Widget _buildPinField() {
-    return const CupertinoTextField(
-      prefix: Icon(
+    return CupertinoTextField(
+      prefix: const Icon(
         CupertinoIcons.lock_open_fill,
         color: CupertinoColors.lightBackgroundGray,
         size: 26,
       ),
-      padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 12.0),
       clearButtonMode: OverlayVisibilityMode.editing,
       keyboardType: TextInputType.number,
       autocorrect: false,
       obscureText: true,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(width: 0.0, color: CupertinoColors.inactiveGray)),
       ),
-      placeholder: 'Create a PIN',
+      placeholder: context.tr('Create a PIN'),
     );
   }
 
   Widget _buildTagsField() {
     return CupertinoTextField(
-      controller: TextEditingController(text: 'colleague, reading club'),
+      controller: TextEditingController(text: context.tr('colleague, reading club')),
       prefix: const Icon(
         CupertinoIcons.tag_fill,
         color: CupertinoColors.lightBackgroundGray,
@@ -159,12 +165,12 @@ class _CupertinoTextFieldDemoState extends State<CupertinoTextFieldDemo> {
         color: CupertinoColors.black,
       ),
       child: CupertinoPageScaffold(
-        navigationBar: const CupertinoNavigationBar(
+        navigationBar: CupertinoNavigationBar(
           // We're specifying a back label here because the previous page is a
           // Material page. CupertinoPageRoutes could auto-populate these back
           // labels.
           previousPageTitle: 'Cupertino',
-          middle: Text('Text Fields'),
+          middle: Text(context.tr('Text Fields')),
         ),
         child: CupertinoScrollbar(
           child: ListView(

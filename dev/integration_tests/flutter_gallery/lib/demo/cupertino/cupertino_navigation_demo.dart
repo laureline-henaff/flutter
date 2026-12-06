@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _kGalleryAssetsPackage = 'flutter_gallery_assets';
 
@@ -55,18 +56,18 @@ class CupertinoNavigationDemo extends StatelessWidget {
         style: CupertinoTheme.of(context).textTheme.textStyle,
         child: CupertinoTabScaffold(
           tabBar: CupertinoTabBar(
-            items: const <BottomNavigationBarItem>[
+            items: <BottomNavigationBarItem>[
               BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.house, size: 27),
-                label: 'Home',
+                icon: const Icon(CupertinoIcons.house, size: 27),
+                label: context.tr('Home'),
               ),
               BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.chat_bubble, size: 27),
-                label: 'Support',
+                icon: const Icon(CupertinoIcons.chat_bubble, size: 27),
+                label: context.tr('Support'),
               ),
               BottomNavigationBarItem(
-                icon: Icon(CupertinoIcons.person_circle, size: 27),
-                label: 'Profile',
+                icon: const Icon(CupertinoIcons.person_circle, size: 27),
+                label: context.tr('Profile'),
               ),
             ],
           ),
@@ -81,17 +82,17 @@ class CupertinoNavigationDemo extends StatelessWidget {
                       randomSeed: randomSeed,
                     );
                   },
-                  defaultTitle: 'Colors',
+                  defaultTitle: context.tr('Colors'),
                 );
               case 1:
                 return CupertinoTabView(
                   builder: (BuildContext context) => const CupertinoDemoTab2(),
-                  defaultTitle: 'Support Chat',
+                  defaultTitle: context.tr('Support Chat'),
                 );
               case 2:
                 return CupertinoTabView(
                   builder: (BuildContext context) => const CupertinoDemoTab3(),
-                  defaultTitle: 'Account',
+                  defaultTitle: context.tr('Account'),
                 );
             }
             assert(false);
@@ -110,10 +111,10 @@ class ExitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CupertinoButton(
       padding: EdgeInsets.zero,
-      child: const Tooltip(
-        message: 'Back',
+      child: Tooltip(
+        message: context.tr('Back'),
         excludeFromSemantics: true,
-        child: Text('Exit'),
+        child: Text(context.tr('Exit')),
       ),
       onPressed: () {
         // The demo is on the root navigator.
@@ -239,8 +240,7 @@ class Tab1RowItem extends StatelessWidget {
                       children: <Widget>[
                         Text(colorName!),
                         const Padding(padding: EdgeInsets.only(top: 8.0)),
-                        Text(
-                          'Buy this cool color',
+                        Text(context.tr('Buy this cool color'),
                           style: TextStyle(
                             color: CupertinoDynamicColor.resolve(CupertinoColors.secondaryLabel, context),
                             fontSize: 13.0,
@@ -253,15 +253,15 @@ class Tab1RowItem extends StatelessWidget {
                 ),
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  child: const Icon(CupertinoIcons.plus_circled,
-                    semanticLabel: 'Add',
+                  child: Icon(CupertinoIcons.plus_circled,
+                    semanticLabel: context.tr('Add'),
                   ),
                   onPressed: () { },
                 ),
                 CupertinoButton(
                   padding: EdgeInsets.zero,
-                  child: const Icon(CupertinoIcons.share,
-                    semanticLabel: 'Share',
+                  child: Icon(CupertinoIcons.share,
+                    semanticLabel: context.tr('Share'),
                   ),
                   onPressed: () { },
                 ),
@@ -347,7 +347,7 @@ class Tab1ItemPageState extends State<Tab1ItemPage> {
                         ),
                         const Padding(padding: EdgeInsets.only(top: 6.0)),
                         Text(
-                          'Item number ${widget.index}',
+                          context.tr('Item number {index}', <String, Object?>{'index': widget.index}),
                           style: TextStyle(
                             color: CupertinoDynamicColor.resolve(CupertinoColors.secondaryLabel, context),
                             fontSize: 16.0,
@@ -362,9 +362,8 @@ class Tab1ItemPageState extends State<Tab1ItemPage> {
                               minSize: 30.0,
                               padding: const EdgeInsets.symmetric(horizontal: 24.0),
                               borderRadius: BorderRadius.circular(32.0),
-                              child: const Text(
-                                'GET',
-                                style: TextStyle(
+                              child: Text(context.tr('GET'),
+                                style: const TextStyle(
                                   fontSize: 14.0,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: -0.28,
@@ -387,11 +386,10 @@ class Tab1ItemPageState extends State<Tab1ItemPage> {
                 ],
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.only(left: 16.0, top: 28.0, bottom: 8.0),
-              child: Text(
-                'USERS ALSO LIKED',
-                style: TextStyle(
+            Padding(
+              padding: const EdgeInsets.only(left: 16.0, top: 28.0, bottom: 8.0),
+              child: Text(context.tr('USERS ALSO LIKED'),
+                style: const TextStyle(
                   color: Color(0xFF646464),
                   letterSpacing: -0.60,
                   fontSize: 15.0,
@@ -484,8 +482,7 @@ class Tab2Header extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Text(
-                        'SUPPORT TICKET',
+                      Text(context.tr('SUPPORT TICKET'),
                         style: TextStyle(
                           color: CupertinoDynamicColor.resolve(CupertinoColors.secondaryLabel, context),
                           letterSpacing: -0.9,
@@ -493,8 +490,7 @@ class Tab2Header extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      Text(
-                        'Show More',
+                      Text(context.tr('Show More'),
                         style: TextStyle(
                           color: CupertinoDynamicColor.resolve(CupertinoColors.secondaryLabel, context),
                           letterSpacing: -0.6,
@@ -515,18 +511,16 @@ class Tab2Header extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Text(
-                        'Product or product packaging damaged during transit',
-                        style: TextStyle(
+                      Text(context.tr('Product or product packaging damaged during transit'),
+                        style: const TextStyle(
                           fontSize: 16.0,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.46,
                         ),
                       ),
                       const Padding(padding: EdgeInsets.only(top: 16.0)),
-                      const Text(
-                        'REVIEWERS',
-                        style: TextStyle(
+                      Text(context.tr('REVIEWERS'),
+                        style: const TextStyle(
                           color: Color(0xFF646464),
                           fontSize: 12.0,
                           letterSpacing: -0.6,
@@ -618,7 +612,7 @@ class Tab2ConversationBubble extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
       child: Text(
-        text!,
+        context.tr(text!),
         style: TextStyle(
           color: foregroundColor,
           letterSpacing: -0.4,
@@ -775,8 +769,7 @@ class CupertinoDemoTab3 extends StatelessWidget {
                   bottom: false,
                   child: Row(
                     children: <Widget>[
-                      Text(
-                        'Sign in',
+                      Text(context.tr('Sign in'),
                         style: TextStyle(color: CupertinoTheme.of(context).primaryColor),
                       ),
                     ],
@@ -800,7 +793,7 @@ class Tab3Dialog extends StatelessWidget {
       navigationBar: CupertinoNavigationBar(
         leading: CupertinoButton(
           padding: EdgeInsets.zero,
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
           onPressed: () {
             Navigator.of(context).pop(false);
           },
@@ -817,7 +810,7 @@ class Tab3Dialog extends StatelessWidget {
             ),
             const Padding(padding: EdgeInsets.only(top: 18.0)),
             CupertinoButton.filled(
-              child: const Text('Sign in'),
+              child: Text(context.tr('Sign in')),
               onPressed: () {
                 Navigator.pop(context);
               },

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:scoped_model/scoped_model.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'colors.dart';
 import 'expanding_bottom_sheet.dart';
 import 'model/app_state_model.dart';
@@ -56,8 +57,7 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
                             onPressed: () => ExpandingBottomSheet.of(context)!.close(),
                           ),
                         ),
-                        Text(
-                          'CART',
+                        Text(context.tr('CART'),
                           style: localTheme.textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(width: 16.0),
@@ -83,9 +83,9 @@ class _ShoppingCartPageState extends State<ShoppingCartPage> {
                         borderRadius: BorderRadius.all(Radius.circular(7.0)),
                       ),
                     ),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.0),
-                      child: Text('CLEAR CART'),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12.0),
+                      child: Text(context.tr('CLEAR CART')),
                     ),
                     onPressed: () {
                       model.clearCart();
@@ -126,8 +126,8 @@ class ShoppingCartSummary extends StatelessWidget {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    const Expanded(
-                      child: Text('TOTAL'),
+                    Expanded(
+                      child: Text(context.tr('TOTAL')),
                     ),
                     Text(
                       formatter.format(model!.totalCost),
@@ -138,8 +138,8 @@ class ShoppingCartSummary extends StatelessWidget {
                 const SizedBox(height: 16.0),
                 Row(
                   children: <Widget>[
-                    const Expanded(
-                      child: Text('Subtotal:'),
+                    Expanded(
+                      child: Text(context.tr('Subtotal:')),
                     ),
                     Text(
                       formatter.format(model!.subtotalCost),
@@ -150,8 +150,8 @@ class ShoppingCartSummary extends StatelessWidget {
                 const SizedBox(height: 4.0),
                 Row(
                   children: <Widget>[
-                    const Expanded(
-                      child: Text('Shipping:'),
+                    Expanded(
+                      child: Text(context.tr('Shipping:')),
                     ),
                     Text(
                       formatter.format(model!.shippingCost),
@@ -162,8 +162,8 @@ class ShoppingCartSummary extends StatelessWidget {
                 const SizedBox(height: 4.0),
                 Row(
                   children: <Widget>[
-                    const Expanded(
-                      child: Text('Tax:'),
+                    Expanded(
+                      child: Text(context.tr('Tax:')),
                     ),
                     Text(
                       formatter.format(model!.tax),
@@ -242,7 +242,7 @@ class ShoppingCartRow extends StatelessWidget {
                               ],
                             ),
                             Text(
-                              product.name,
+                              context.tr(product.name),
                               style: localTheme.textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w600),
                             ),
                           ],

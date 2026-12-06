@@ -3,7 +3,10 @@
 // found in the LICENSE file.
 
 import 'dart:ui' show Vertices;
+
 import 'package:flutter/material.dart';
+
+import '../../l10n/gallery_localizations.dart';
 import 'transformations_demo_board.dart';
 import 'transformations_demo_edit_board_point.dart';
 import 'transformations_demo_gesture_transformable.dart';
@@ -41,11 +44,11 @@ class _TransformationsDemoState extends State<TransformationsDemo> {
     // the GestureTransformable parent widget.
     return Scaffold(
       appBar: AppBar(
-        title: const Text('2D Transformations'),
+        title: Text(context.tr('2D Transformations')),
         actions: <Widget>[
           IconButton(
             icon: const Icon(Icons.help),
-            tooltip: 'Help',
+            tooltip: context.tr('Help'),
             onPressed: () {
               showDialog<Column>(
                 context: context,
@@ -92,21 +95,21 @@ class _TransformationsDemoState extends State<TransformationsDemo> {
 
   Widget get instructionDialog {
     return AlertDialog(
-      title: const Text('2D Transformations'),
-      content: const Column(
+      title: Text(context.tr('2D Transformations')),
+      content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Text('Tap to edit hex tiles, and use gestures to move around the scene:\n'),
-          Text('- Drag to pan.'),
-          Text('- Pinch to zoom.'),
-          Text('- Rotate with two fingers.'),
-          Text('\nYou can always press the home button to return to the starting orientation!'),
+          const Text('Tap to edit hex tiles, and use gestures to move around the scene:\n'),
+          Text(context.tr('- Drag to pan.')),
+          Text(context.tr('- Pinch to zoom.')),
+          Text(context.tr('- Rotate with two fingers.')),
+          const Text('\nYou can always press the home button to return to the starting orientation!'),
         ],
       ),
       actions: <Widget>[
         TextButton(
-          child: const Text('OK'),
+          child: Text(context.tr('OK')),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -122,7 +125,7 @@ class _TransformationsDemoState extends State<TransformationsDemo> {
           _reset = true;
         });
       },
-      tooltip: 'Reset Transform',
+      tooltip: context.tr('Reset Transform'),
       backgroundColor: Theme.of(context).primaryColor,
       child: const Icon(Icons.home),
     );
@@ -151,7 +154,7 @@ class _TransformationsDemoState extends State<TransformationsDemo> {
           );
         });
       },
-      tooltip: 'Edit Tile',
+      tooltip: context.tr('Edit Tile'),
       child: const Icon(Icons.edit),
     );
   }

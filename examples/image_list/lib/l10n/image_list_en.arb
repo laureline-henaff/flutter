@@ -1,0 +1,21 @@
+{
+  "appTitle": "Flutter Demo",
+  "@appTitle": {
+    "description": "Title of the application, shown by the operating system"
+  },
+
+  "homePageTitle": "Flutter Demo Home Page",
+  "@homePageTitle": {
+    "description": "Title shown in the app bar of the home page"
+  },
+
+  "buttonPushedCount": "You have pushed the button this many times:",
+  "@buttonPushedCount": {
+    "description": "Label shown above the counter"
+  },
+
+  "increment": "Increment",
+  "@increment": {
+    "description": "Tooltip of the button that increments the counter"
+  }
+}

@@ -8,6 +8,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'l10n/image_list_strings.dart';
+
 /// An example that sets up local http server for serving single
 /// image, creates single flutter widget with five copies of requested
 /// image and prints how long the loading took.
@@ -130,18 +132,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      onGenerateTitle: (BuildContext context) => ImageListStrings.of(context).appTitle,
+      localizationsDelegates: ImageListStrings.localizationsDelegates,
+      supportedLocales: ImageListStrings.supportedLocales,
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: MyHomePage(title: 'Flutter Demo Home Page', port: port),
+      home: MyHomePage(port: port),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title, required this.port});
-  final String title;
+  const MyHomePage({super.key, required this.port});
   final int port;
 
   @override
@@ -196,17 +199,18 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
         '===image_list=== all loaded in ${DateTime.now().difference(started).inMilliseconds}ms.',
       );
     });
+    final ImageListStrings strings = ImageListStrings.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.title),
+        title: Text(strings.homePageTitle),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Row(children: createImageList(images, completers, controllers)),
-            const Text(
-              'You have pushed the button this many times:',
+            Text(
+              strings.buttonPushedCount,
             ),
             Text(
               '$_counter',
@@ -217,7 +221,7 @@ class _MyHomePageState extends State<MyHomePage> with TickerProviderStateMixin {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
-        tooltip: 'Increment',
+        tooltip: strings.increment,
         child: const Icon(Icons.add),
       ),
     );

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class BottomAppBarDemo extends StatefulWidget {
   const BottomAppBarDemo({super.key});
@@ -93,8 +94,9 @@ class _BottomAppBarDemoState extends State<BottomAppBarDemo> {
       "When the Scaffold's floating action button location changes, "
       'the floating action button animates to its new position. '
       'The BottomAppBar adapts its shape appropriately.';
+    final BuildContext context = _scaffoldMessengerKey.currentContext!;
     _scaffoldMessengerKey.currentState!.showSnackBar(
-      const SnackBar(content: Text(text)),
+      SnackBar(content: Text(context.tr(text))),
     );
   }
 
@@ -145,12 +147,12 @@ class _BottomAppBarDemoState extends State<BottomAppBarDemo> {
       child: Builder(
         builder: (BuildContext context) => Scaffold(
           appBar: AppBar(
-            title: const Text('Bottom app bar'),
+            title: Text(context.tr('Bottom app bar')),
             elevation: 0.0,
             actions: <Widget>[
               MaterialDemoDocumentationButton(BottomAppBarDemo.routeName),
               IconButton(
-                icon: const Icon(Icons.sentiment_very_satisfied, semanticLabel: 'Update shape'),
+                icon: Icon(Icons.sentiment_very_satisfied, semanticLabel: context.tr('Update shape')),
                 onPressed: () {
                   setState(() {
                     _fabShape = _fabShape == kCircularFab ? kDiamondFab : kCircularFab;
@@ -254,14 +256,14 @@ class _RadioItem<T> extends StatelessWidget {
               child: Semantics(
                 container: true,
                 button: true,
-                label: value.label,
+                label: value.label == null ? null : context.tr(value.label!),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
                     onChanged(value);
                   },
                   child: Text(
-                    value.title!,
+                    context.tr(value.title!),
                     style: theme.textTheme.titleMedium,
                   ),
                 ),
@@ -309,7 +311,7 @@ class _ColorsItem extends StatelessWidget {
             ),
           ),
           child: Semantics(
-            value: namedColor.name,
+            value: context.tr(namedColor.name),
             selected: namedColor.color == selectedColor,
           ),
         );
@@ -331,7 +333,7 @@ class _Heading extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(start: 56.0),
       alignment: AlignmentDirectional.centerStart,
       child: Text(
-        text,
+        context.tr(text),
         style: theme.textTheme.bodyLarge,
       ),
     );
@@ -361,7 +363,7 @@ class _DemoBottomAppBar extends StatelessWidget {
       shape: shape,
       child: Row(children: <Widget>[
         IconButton(
-          icon: const Icon(Icons.menu, semanticLabel: 'Show bottom sheet'),
+          icon: Icon(Icons.menu, semanticLabel: context.tr('Show bottom sheet')),
           onPressed: () {
             showModalBottomSheet<void>(
               context: context,
@@ -371,10 +373,10 @@ class _DemoBottomAppBar extends StatelessWidget {
         ),
         if (kCenterLocations.contains(fabLocation)) const Expanded(child: SizedBox()),
         IconButton(
-          icon: const Icon(Icons.search, semanticLabel: 'show search action',),
+          icon: Icon(Icons.search, semanticLabel: context.tr('show search action'),),
           onPressed: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('This is a dummy search action.')),
+              SnackBar(content: Text(context.tr('This is a dummy search action.'))),
             );
           },
         ),
@@ -383,11 +385,11 @@ class _DemoBottomAppBar extends StatelessWidget {
             Theme.of(context).platform == TargetPlatform.iOS
                 ? Icons.more_horiz
                 : Icons.more_vert,
-            semanticLabel: 'Show menu actions',
+            semanticLabel: context.tr('Show menu actions'),
           ),
           onPressed: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('This is a dummy menu action.')),
+              SnackBar(content: Text(context.tr('This is a dummy menu action.'))),
             );
           },
         ),
@@ -402,16 +404,16 @@ class _DemoDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Drawer(
+    return Drawer(
       child: Column(
         children: <Widget>[
           ListTile(
-            leading: Icon(Icons.search),
-            title: Text('Search'),
+            leading: const Icon(Icons.search),
+            title: Text(context.tr('Search')),
           ),
           ListTile(
-            leading: Icon(Icons.threed_rotation),
-            title: Text('3D'),
+            leading: const Icon(Icons.threed_rotation),
+            title: Text(context.tr('3D')),
           ),
         ],
       ),

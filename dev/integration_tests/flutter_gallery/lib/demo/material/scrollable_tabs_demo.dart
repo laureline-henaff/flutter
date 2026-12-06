@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum TabsDemoStyle {
   iconsAndText,
@@ -127,11 +128,11 @@ class ScrollableTabsDemoState extends State<ScrollableTabsDemo> with SingleTicke
     final Color iconColor = Theme.of(context).colorScheme.secondary;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scrollable tabs'),
+        title: Text(context.tr('Scrollable tabs')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ScrollableTabsDemo.routeName),
           IconButton(
-            tooltip: 'Custom Indicator',
+            tooltip: context.tr('Custom Indicator'),
             icon: const Icon(Icons.sentiment_very_satisfied),
             onPressed: () {
               setState(() {
@@ -140,20 +141,20 @@ class ScrollableTabsDemoState extends State<ScrollableTabsDemo> with SingleTicke
             },
           ),
           PopupMenuButton<TabsDemoStyle>(
-            tooltip: 'Popup Menu',
+            tooltip: context.tr('Popup Menu'),
             onSelected: changeDemoStyle,
             itemBuilder: (BuildContext context) => <PopupMenuItem<TabsDemoStyle>>[
-              const PopupMenuItem<TabsDemoStyle>(
+              PopupMenuItem<TabsDemoStyle>(
                 value: TabsDemoStyle.iconsAndText,
-                child: Text('Icons and text'),
+                child: Text(context.tr('Icons and text')),
               ),
-              const PopupMenuItem<TabsDemoStyle>(
+              PopupMenuItem<TabsDemoStyle>(
                 value: TabsDemoStyle.iconsOnly,
-                child: Text('Icons only'),
+                child: Text(context.tr('Icons only')),
               ),
-              const PopupMenuItem<TabsDemoStyle>(
+              PopupMenuItem<TabsDemoStyle>(
                 value: TabsDemoStyle.textOnly,
-                child: Text('Text only'),
+                child: Text(context.tr('Text only')),
               ),
             ],
           ),
@@ -164,9 +165,9 @@ class ScrollableTabsDemoState extends State<ScrollableTabsDemo> with SingleTicke
           indicator: getIndicator(),
           tabs: _allPages.map<Tab>((_Page page) {
             return switch (_demoStyle) {
-              TabsDemoStyle.iconsAndText => Tab(text: page.text, icon: Icon(page.icon)),
+              TabsDemoStyle.iconsAndText => Tab(text: context.tr(page.text!), icon: Icon(page.icon)),
               TabsDemoStyle.iconsOnly    => Tab(icon: Icon(page.icon)),
-              TabsDemoStyle.textOnly     => Tab(text: page.text),
+              TabsDemoStyle.textOnly     => Tab(text: context.tr(page.text!)),
             };
           }).toList()
         ),
@@ -186,7 +187,7 @@ class ScrollableTabsDemoState extends State<ScrollableTabsDemo> with SingleTicke
                     page.icon,
                     color: iconColor,
                     size: 128.0,
-                    semanticLabel: 'Placeholder for ${page.text} tab',
+                    semanticLabel: context.tr('Placeholder for {tab} tab', <String, Object>{'tab': context.tr(page.text!)}),
                   ),
                 ),
               ),

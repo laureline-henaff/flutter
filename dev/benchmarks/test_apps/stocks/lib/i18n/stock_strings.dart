@@ -13,6 +13,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'stock_strings_en.dart';
 import 'stock_strings_es.dart';
+import 'stock_strings_fr.dart';
 
 // ignore_for_file: type=lint
 
@@ -99,7 +100,8 @@ abstract class StockStrings {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('en', 'US'),
-    Locale('es')
+    Locale('es'),
+    Locale('fr')
   ];
 
   /// Title for the Stocks application
@@ -119,6 +121,222 @@ abstract class StockStrings {
   /// In en, this message translates to:
   /// **'PORTFOLIO'**
   String get portfolio;
+
+  /// Title of the dialog shown for features that do not exist yet
+  ///
+  /// In en, this message translates to:
+  /// **'Not Implemented'**
+  String get notImplementedTitle;
+
+  /// Body of the dialog shown for features that do not exist yet
+  ///
+  /// In en, this message translates to:
+  /// **'This feature has not yet been implemented.'**
+  String get notImplementedMessage;
+
+  /// Button in the not implemented dialog that prints the widget tree to the console
+  ///
+  /// In en, this message translates to:
+  /// **'DUMP APP TO CONSOLE'**
+  String get dumpAppToConsoleButton;
+
+  /// Button that closes the not implemented dialog
+  ///
+  /// In en, this message translates to:
+  /// **'OH WELL'**
+  String get ohWell;
+
+  /// Drawer item for the list of stocks
+  ///
+  /// In en, this message translates to:
+  /// **'Stock List'**
+  String get stockList;
+
+  /// Drawer item for the account balance (disabled)
+  ///
+  /// In en, this message translates to:
+  /// **'Account Balance'**
+  String get accountBalance;
+
+  /// Drawer item that prints the widget, render, layer and semantics trees to the console
+  ///
+  /// In en, this message translates to:
+  /// **'Dump App to Console'**
+  String get dumpAppToConsole;
+
+  /// Drawer item that selects the optimistic stock mode
+  ///
+  /// In en, this message translates to:
+  /// **'Optimistic'**
+  String get optimistic;
+
+  /// Drawer item that selects the pessimistic stock mode
+  ///
+  /// In en, this message translates to:
+  /// **'Pessimistic'**
+  String get pessimistic;
+
+  /// Drawer item and title of the settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Drawer item that opens the about dialog
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// Tooltip of the search button
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// Menu item that toggles automatic refresh
+  ///
+  /// In en, this message translates to:
+  /// **'Autorefresh'**
+  String get autorefresh;
+
+  /// Menu item that refreshes the stock list
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// Menu item that makes animations faster
+  ///
+  /// In en, this message translates to:
+  /// **'Increase animation speed'**
+  String get increaseAnimationSpeed;
+
+  /// Menu item that makes animations slower
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease animation speed'**
+  String get decreaseAnimationSpeed;
+
+  /// Snack bar message shown after buying a stock
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased {symbol} for {price}'**
+  String purchasedStock(String symbol, String price);
+
+  /// Snack bar action that buys the same stock again
+  ///
+  /// In en, this message translates to:
+  /// **'BUY MORE'**
+  String get buyMore;
+
+  /// Hint text of the search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search stocks'**
+  String get searchStocks;
+
+  /// Tooltip of the floating action button
+  ///
+  /// In en, this message translates to:
+  /// **'Create company'**
+  String get createCompany;
+
+  /// Hint text of the company name field
+  ///
+  /// In en, this message translates to:
+  /// **'Company Name'**
+  String get companyName;
+
+  /// Note shown in the create company sheet
+  ///
+  /// In en, this message translates to:
+  /// **'(This demo is not yet complete.)'**
+  String get demoNotComplete;
+
+  /// Title of the dialog confirming the switch to optimistic mode
+  ///
+  /// In en, this message translates to:
+  /// **'Change mode?'**
+  String get changeModeTitle;
+
+  /// Body of the dialog confirming the switch to optimistic mode
+  ///
+  /// In en, this message translates to:
+  /// **'Optimistic mode means everything is awesome. Are you sure you can handle that?'**
+  String get optimisticModeWarning;
+
+  /// Button that refuses the switch to optimistic mode
+  ///
+  /// In en, this message translates to:
+  /// **'NO THANKS'**
+  String get noThanks;
+
+  /// Button that accepts the switch to optimistic mode
+  ///
+  /// In en, this message translates to:
+  /// **'AGREE'**
+  String get agree;
+
+  /// Settings item for the optimistic mode
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is awesome'**
+  String get everythingIsAwesome;
+
+  /// Settings item for cloud backup
+  ///
+  /// In en, this message translates to:
+  /// **'Back up stock list to the cloud'**
+  String get backUpToCloud;
+
+  /// Settings item for the performance overlay
+  ///
+  /// In en, this message translates to:
+  /// **'Show rendering performance overlay'**
+  String get showPerformanceOverlay;
+
+  /// Settings item for the semantics overlay
+  ///
+  /// In en, this message translates to:
+  /// **'Show semantics overlay'**
+  String get showSemanticsOverlay;
+
+  /// Heading for the last sale price of a stock
+  ///
+  /// In en, this message translates to:
+  /// **'Last Sale'**
+  String get lastSale;
+
+  /// Heading for the market capitalization of a stock
+  ///
+  /// In en, this message translates to:
+  /// **'Market Cap'**
+  String get marketCap;
+
+  /// Start of the price delay notice, followed by pricesDelayedEmphasis in italics
+  ///
+  /// In en, this message translates to:
+  /// **'Prices may be delayed by '**
+  String get pricesDelayedPrefix;
+
+  /// Italic middle part of the price delay notice
+  ///
+  /// In en, this message translates to:
+  /// **'several'**
+  String get pricesDelayedEmphasis;
+
+  /// End of the price delay notice
+  ///
+  /// In en, this message translates to:
+  /// **' years.'**
+  String get pricesDelayedSuffix;
+
+  /// Message shown when a stock symbol does not exist
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} not found'**
+  String symbolNotFound(String symbol);
 }
 
 class _StockStringsDelegate extends LocalizationsDelegate<StockStrings> {
@@ -130,7 +348,7 @@ class _StockStringsDelegate extends LocalizationsDelegate<StockStrings> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_StockStringsDelegate old) => false;
@@ -152,6 +370,7 @@ StockStrings lookupStockStrings(Locale locale) {
   switch (locale.languageCode) {
     case 'en': return StockStringsEn();
     case 'es': return StockStringsEs();
+    case 'fr': return StockStringsFr();
   }
 
   throw FlutterError(

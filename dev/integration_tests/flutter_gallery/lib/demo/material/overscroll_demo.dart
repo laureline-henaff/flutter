@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum IndicatorType { overscroll, refresh }
 
@@ -33,9 +34,9 @@ class OverscrollDemoState extends State<OverscrollDemo> {
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('Refresh complete'),
+        content: Text(context.tr('Refresh complete')),
         action: SnackBarAction(
-          label: 'RETRY',
+          label: context.tr('RETRY'),
           onPressed: () {
             _refreshIndicatorKey.currentState!.show();
           },
@@ -48,12 +49,12 @@ class OverscrollDemoState extends State<OverscrollDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pull to refresh'),
+        title: Text(context.tr('Pull to refresh')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(OverscrollDemo.routeName),
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
+            tooltip: context.tr('Refresh'),
             onPressed: () {
               _refreshIndicatorKey.currentState!.show();
             },
@@ -74,7 +75,7 @@ class OverscrollDemoState extends State<OverscrollDemo> {
                 isThreeLine: true,
                 leading: CircleAvatar(child: Text(item)),
                 title: Text('This item represents $item.'),
-                subtitle: const Text('Even more additional list item information appears on line three.'),
+                subtitle: Text(context.tr('Even more additional list item information appears on line three.')),
               );
             },
           ),

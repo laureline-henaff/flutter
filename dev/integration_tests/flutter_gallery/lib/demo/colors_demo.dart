@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import '../l10n/gallery_localizations.dart';
 
 const double kColorItemHeight = 48.0;
 
@@ -130,10 +131,10 @@ class ColorsDemo extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           elevation: 0.0,
-          title: const Text('Colors'),
+          title: Text(context.tr('Colors')),
           bottom: TabBar(
             isScrollable: true,
-            tabs: allPalettes.map<Widget>((Palette swatch) => Tab(text: swatch.name)).toList(),
+            tabs: allPalettes.map<Widget>((Palette swatch) => Tab(text: context.tr(swatch.name!))).toList(),
           ),
         ),
         body: TabBarView(

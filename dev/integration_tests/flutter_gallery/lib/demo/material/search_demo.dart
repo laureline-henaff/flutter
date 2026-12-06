@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class SearchDemo extends StatefulWidget {
   const SearchDemo({super.key});
@@ -27,7 +28,7 @@ class _SearchDemoState extends State<SearchDemo> {
       key: _scaffoldKey,
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Navigation menu',
+          tooltip: context.tr('Navigation menu'),
           icon: AnimatedIcon(
             icon: AnimatedIcons.menu_arrow,
             color: Colors.white,
@@ -37,10 +38,10 @@ class _SearchDemoState extends State<SearchDemo> {
             _scaffoldKey.currentState!.openDrawer();
           },
         ),
-        title: const Text('Numbers'),
+        title: Text(context.tr('Numbers')),
         actions: <Widget>[
           IconButton(
-            tooltip: 'Search',
+            tooltip: context.tr('Search'),
             icon: const Icon(Icons.search),
             onPressed: () async {
               final int? selected = await showSearch<int?>(
@@ -56,7 +57,7 @@ class _SearchDemoState extends State<SearchDemo> {
           ),
           MaterialDemoDocumentationButton(SearchDemo.routeName),
           IconButton(
-            tooltip: 'More (not implemented)',
+            tooltip: context.tr('More (not implemented)'),
             icon: Icon(
               Theme.of(context).platform == TargetPlatform.iOS
                   ? Icons.more_horiz
@@ -70,25 +71,25 @@ class _SearchDemoState extends State<SearchDemo> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const MergeSemantics(
+            MergeSemantics(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Text('Press the '),
+                      Text(context.tr('Press the ')),
                       Tooltip(
-                        message: 'search',
-                        child: Icon(
+                        message: context.tr('search'),
+                        child: const Icon(
                           Icons.search,
                           size: 18.0,
                         ),
                       ),
-                      Text(' icon in the AppBar'),
+                      Text(context.tr(' icon in the AppBar')),
                     ],
                   ),
-                  Text('and search for an integer between 0 and 100,000.'),
+                  Text(context.tr('and search for an integer between 0 and 100,000.')),
                 ],
               ),
             ),
@@ -98,20 +99,20 @@ class _SearchDemoState extends State<SearchDemo> {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        tooltip: 'Back', // Tests depend on this label to exit the demo.
+        tooltip: context.tr('Back'), // Tests depend on this label to exit the demo.
         onPressed: () {
           Navigator.of(context).pop();
         },
-        label: const Text('Close demo'),
+        label: Text(context.tr('Close demo')),
         icon: const Icon(Icons.close),
       ),
       drawer: Drawer(
         child: Column(
           children: <Widget>[
-            const UserAccountsDrawerHeader(
-              accountName: Text('Peter Widget'),
-              accountEmail: Text('peter.widget@example.com'),
-              currentAccountPicture: CircleAvatar(
+            UserAccountsDrawerHeader(
+              accountName: Text(context.tr('Peter Widget')),
+              accountEmail: Text(context.tr('peter.widget@example.com')),
+              currentAccountPicture: const CircleAvatar(
                 backgroundImage: AssetImage(
                   'people/square/peter.png',
                   package: 'flutter_gallery_assets',
@@ -123,9 +124,9 @@ class _SearchDemoState extends State<SearchDemo> {
               context: context,
               // DrawerHeader consumes top MediaQuery padding.
               removeTop: true,
-              child: const ListTile(
-                leading: Icon(Icons.payment),
-                title: Text('Placeholder'),
+              child: ListTile(
+                leading: const Icon(Icons.payment),
+                title: Text(context.tr('Placeholder')),
               ),
             ),
           ],
@@ -142,7 +143,7 @@ class _SearchDemoSearchDelegate extends SearchDelegate<int?> {
   @override
   Widget buildLeading(BuildContext context) {
     return IconButton(
-      tooltip: 'Back',
+      tooltip: context.tr('Back'),
       icon: AnimatedIcon(
         icon: AnimatedIcons.menu_arrow,
         progress: transitionAnimation,
@@ -185,17 +186,17 @@ class _SearchDemoSearchDelegate extends SearchDelegate<int?> {
     return ListView(
       children: <Widget>[
         _ResultCard(
-          title: 'This integer',
+          title: context.tr('This integer'),
           integer: searched,
           searchDelegate: this,
         ),
         _ResultCard(
-          title: 'Next integer',
+          title: context.tr('Next integer'),
           integer: searched + 1,
           searchDelegate: this,
         ),
         _ResultCard(
-          title: 'Previous integer',
+          title: context.tr('Previous integer'),
           integer: searched - 1,
           searchDelegate: this,
         ),
@@ -208,7 +209,7 @@ class _SearchDemoSearchDelegate extends SearchDelegate<int?> {
     return <Widget>[
       if (query.isEmpty)
         IconButton(
-          tooltip: 'Voice Search',
+          tooltip: context.tr('Voice Search'),
           icon: const Icon(Icons.mic),
           onPressed: () {
             query = 'Implement voice input';
@@ -216,7 +217,7 @@ class _SearchDemoSearchDelegate extends SearchDelegate<int?> {
         )
       else
         IconButton(
-          tooltip: 'Clear',
+          tooltip: context.tr('Clear'),
           icon: const Icon(Icons.clear),
           onPressed: () {
             query = '';
@@ -227,9 +228,9 @@ class _SearchDemoSearchDelegate extends SearchDelegate<int?> {
   }
 
   @override
-  PreferredSizeWidget buildBottom(BuildContext context) => const PreferredSize(
-    preferredSize: Size.fromHeight(56.0),
-    child: Text('Numbers'),
+  PreferredSizeWidget buildBottom(BuildContext context) => PreferredSize(
+    preferredSize: const Size.fromHeight(56.0),
+    child: Text(context.tr('Numbers')),
   );
 }
 

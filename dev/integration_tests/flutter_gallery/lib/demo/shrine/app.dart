@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'backdrop.dart';
 import 'category_menu_page.dart';
 import 'colors.dart';
@@ -42,13 +43,13 @@ class _ShrineAppState extends State<ShrineApp> with SingleTickerProviderStateMix
       // PrimaryScrollController. The gallery needs to be migrated before
       // enabling this. https://github.com/flutter/gallery/issues/523
       scrollBehavior: const MaterialScrollBehavior().copyWith(scrollbars: false),
-      title: 'Shrine',
+      title: context.tr('Shrine'),
       home: HomePage(
         backdrop: Backdrop(
           frontLayer: const ProductPage(),
           backLayer: CategoryMenuPage(onCategoryTap: () => _controller.forward()),
-          frontTitle: const Text('SHRINE'),
-          backTitle: const Text('MENU'),
+          frontTitle: Text(context.tr('SHRINE')),
+          backTitle: Text(context.tr('MENU')),
           controller: _controller,
         ),
         expandingBottomSheet: ExpandingBottomSheet(hideController: _controller),

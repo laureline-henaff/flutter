@@ -24,8 +24,8 @@ class _NotImplementedDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Not Implemented'),
-      content: const Text('This feature has not yet been implemented.'),
+      title: Text(StockStrings.of(context).notImplementedTitle),
+      content: Text(StockStrings.of(context).notImplementedMessage),
       actions: <Widget>[
         TextButton(
           onPressed: debugDumpApp,
@@ -38,7 +38,7 @@ class _NotImplementedDialog extends StatelessWidget {
               Container(
                 width: 8.0,
               ),
-              const Text('DUMP APP TO CONSOLE'),
+              Text(StockStrings.of(context).dumpAppToConsoleButton),
             ],
           ),
         ),
@@ -46,7 +46,7 @@ class _NotImplementedDialog extends StatelessWidget {
           onPressed: () {
             Navigator.pop(context, false);
           },
-          child: const Text('OH WELL'),
+          child: Text(StockStrings.of(context).ohWell),
         ),
       ],
     );
@@ -111,20 +111,20 @@ class StockHomeState extends State<StockHome> {
       child: ListView(
         dragStartBehavior: DragStartBehavior.down,
         children: <Widget>[
-          const DrawerHeader(child: Center(child: Text('Stocks'))),
-          const ListTile(
-            leading: Icon(Icons.assessment),
-            title: Text('Stock List'),
+          DrawerHeader(child: Center(child: Text(StockStrings.of(context).title))),
+          ListTile(
+            leading: const Icon(Icons.assessment),
+            title: Text(StockStrings.of(context).stockList),
             selected: true,
           ),
-          const ListTile(
-            leading: Icon(Icons.account_balance),
-            title: Text('Account Balance'),
+          ListTile(
+            leading: const Icon(Icons.account_balance),
+            title: Text(StockStrings.of(context).accountBalance),
             enabled: false,
           ),
           ListTile(
             leading: const Icon(Icons.dvr),
-            title: const Text('Dump App to Console'),
+            title: Text(StockStrings.of(context).dumpAppToConsole),
             onTap: () {
               try {
                 debugDumpApp();
@@ -139,7 +139,7 @@ class StockHomeState extends State<StockHome> {
           const Divider(),
           ListTile(
             leading: const Icon(Icons.thumb_up),
-            title: const Text('Optimistic'),
+            title: Text(StockStrings.of(context).optimistic),
             trailing: Radio<StockMode>(
               value: StockMode.optimistic,
               groupValue: widget.configuration.stockMode,
@@ -151,7 +151,7 @@ class StockHomeState extends State<StockHome> {
           ),
           ListTile(
             leading: const Icon(Icons.thumb_down),
-            title: const Text('Pessimistic'),
+            title: Text(StockStrings.of(context).pessimistic),
             trailing: Radio<StockMode>(
               value: StockMode.pessimistic,
               groupValue: widget.configuration.stockMode,
@@ -164,12 +164,12 @@ class StockHomeState extends State<StockHome> {
           const Divider(),
           ListTile(
             leading: const Icon(Icons.settings),
-            title: const Text('Settings'),
+            title: Text(StockStrings.of(context).settings),
             onTap: _handleShowSettings,
           ),
           ListTile(
             leading: const Icon(Icons.help),
-            title: const Text('About'),
+            title: Text(StockStrings.of(context).about),
             onTap: _handleShowAbout,
           ),
         ],
@@ -193,7 +193,7 @@ class StockHomeState extends State<StockHome> {
         IconButton(
           icon: const Icon(Icons.search),
           onPressed: _handleSearchBegin,
-          tooltip: 'Search',
+          tooltip: StockStrings.of(context).search,
         ),
         PopupMenuButton<_StockMenuItem>(
           onSelected: (_StockMenuItem value) { _handleStockMenu(context, value); },
@@ -201,19 +201,19 @@ class StockHomeState extends State<StockHome> {
             CheckedPopupMenuItem<_StockMenuItem>(
               value: _StockMenuItem.autorefresh,
               checked: _autorefresh,
-              child: const Text('Autorefresh'),
+              child: Text(StockStrings.of(context).autorefresh),
             ),
-            const PopupMenuItem<_StockMenuItem>(
+            PopupMenuItem<_StockMenuItem>(
               value: _StockMenuItem.refresh,
-              child: Text('Refresh'),
+              child: Text(StockStrings.of(context).refresh),
             ),
-            const PopupMenuItem<_StockMenuItem>(
+            PopupMenuItem<_StockMenuItem>(
               value: _StockMenuItem.speedUp,
-              child: Text('Increase animation speed'),
+              child: Text(StockStrings.of(context).increaseAnimationSpeed),
             ),
-            const PopupMenuItem<_StockMenuItem>(
+            PopupMenuItem<_StockMenuItem>(
               value: _StockMenuItem.speedDown,
-              child: Text('Decrease animation speed'),
+              child: Text(StockStrings.of(context).decreaseAnimationSpeed),
             ),
           ],
         ),
@@ -247,9 +247,9 @@ class StockHomeState extends State<StockHome> {
       stock.lastSale += 1.0;
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('Purchased ${stock.symbol} for ${stock.lastSale}'),
+      content: Text(StockStrings.of(context).purchasedStock(stock.symbol, '${stock.lastSale}')),
       action: SnackBarAction(
-        label: 'BUY MORE',
+        label: StockStrings.of(context).buyMore,
         onPressed: () {
           _buyStock(stock);
         },
@@ -290,8 +290,8 @@ class StockHomeState extends State<StockHome> {
       title: TextField(
         controller: _searchQuery,
         autofocus: true,
-        decoration: const InputDecoration(
-          hintText: 'Search stocks',
+        decoration: InputDecoration(
+          hintText: StockStrings.of(context).searchStocks,
         ),
       ),
       backgroundColor: Theme.of(context).canvasColor,
@@ -307,7 +307,7 @@ class StockHomeState extends State<StockHome> {
 
   Widget buildFloatingActionButton() {
     return FloatingActionButton(
-      tooltip: 'Create company',
+      tooltip: StockStrings.of(context).createCompany,
       backgroundColor: Theme.of(context).colorScheme.secondary,
       onPressed: _handleCreateCompany,
       child: const Icon(Icons.add),
@@ -341,15 +341,15 @@ class _CreateCompanySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: <Widget>[
         TextField(
           autofocus: true,
           decoration: InputDecoration(
-            hintText: 'Company Name',
+            hintText: StockStrings.of(context).companyName,
           ),
         ),
-        Text('(This demo is not yet complete.)'),
+        Text(StockStrings.of(context).demoNotComplete),
         // For example, we could add a button that actually updates the list
         // and then contacts the server, etc.
       ],

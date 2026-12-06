@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class ExpansionTileListDemo extends StatelessWidget {
   const ExpansionTileListDemo({super.key});
@@ -15,26 +16,26 @@ class ExpansionTileListDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Expand/collapse list control'),
+        title: Text(context.tr('Expand/collapse list control')),
         actions: <Widget>[MaterialDemoDocumentationButton(routeName)],
       ),
       body: Scrollbar(
         child: ListView(
           primary: true,
           children: <Widget>[
-            const ListTile(title: Text('Top')),
+            ListTile(title: Text(context.tr('Top'))),
             ExpansionTile(
-              title: const Text('Sublist'),
+              title: Text(context.tr('Sublist')),
               backgroundColor: Theme.of(context).colorScheme.secondary.withOpacity(0.025),
-              children: const <Widget>[
-                ListTile(title: Text('One')),
-                ListTile(title: Text('Two')),
+              children: <Widget>[
+                ListTile(title: Text(context.tr('One'))),
+                ListTile(title: Text(context.tr('Two'))),
                 // https://en.wikipedia.org/wiki/Free_Four
-                ListTile(title: Text('Free')),
-                ListTile(title: Text('Four')),
+                ListTile(title: Text(context.tr('Free'))),
+                ListTile(title: Text(context.tr('Four'))),
               ],
             ),
-            const ListTile(title: Text('Bottom')),
+            ListTile(title: Text(context.tr('Bottom'))),
           ],
         ),
       ),

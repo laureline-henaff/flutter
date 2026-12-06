@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum BannerDemoAction {
   reset,
@@ -45,11 +46,11 @@ class _BannerDemoState extends State<BannerDemo> {
   @override
   Widget build(BuildContext context) {
     final Widget banner = MaterialBanner(
-      content: const Text('Your password was updated on your other device. Please sign in again.'),
+      content: Text(context.tr('Your password was updated on your other device. Please sign in again.')),
       leading: _showLeading ? const CircleAvatar(child: Icon(Icons.access_alarm)) : null,
       actions: <Widget>[
         TextButton(
-          child: const Text('SIGN IN'),
+          child: Text(context.tr('SIGN IN')),
           onPressed: () {
             setState(() {
               _displayBanner = false;
@@ -58,7 +59,7 @@ class _BannerDemoState extends State<BannerDemo> {
         ),
         if (_showMultipleActions)
           TextButton(
-            child: const Text('DISMISS'),
+            child: Text(context.tr('DISMISS')),
             onPressed: () {
               setState(() {
                 _displayBanner = false;
@@ -70,26 +71,26 @@ class _BannerDemoState extends State<BannerDemo> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Banner'),
+        title: Text(context.tr('Banner')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(BannerDemo.routeName),
           PopupMenuButton<BannerDemoAction>(
             onSelected: handleDemoAction,
             itemBuilder: (BuildContext context) => <PopupMenuEntry<BannerDemoAction>>[
-              const PopupMenuItem<BannerDemoAction>(
+              PopupMenuItem<BannerDemoAction>(
                 value: BannerDemoAction.reset,
-                child: Text('Reset the banner'),
+                child: Text(context.tr('Reset the banner')),
               ),
               const PopupMenuDivider(),
               CheckedPopupMenuItem<BannerDemoAction>(
                 value: BannerDemoAction.showMultipleActions,
                 checked: _showMultipleActions,
-                child: const Text('Multiple actions'),
+                child: Text(context.tr('Multiple actions')),
               ),
               CheckedPopupMenuItem<BannerDemoAction>(
                 value: BannerDemoAction.showLeading,
                 checked: _showLeading,
-                child: const Text('Leading icon'),
+                child: Text(context.tr('Leading icon')),
               ),
             ],
           ),

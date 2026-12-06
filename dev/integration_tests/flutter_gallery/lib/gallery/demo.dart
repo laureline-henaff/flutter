@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/gallery_localizations.dart';
 import 'demos.dart';
 import 'example_code_parser.dart';
 import 'syntax_highlighter.dart';
@@ -85,7 +86,7 @@ class _TabbedComponentDemoScaffoldState extends State<TabbedComponentDemoScaffol
         context: context,
         builder: (BuildContext context) {
           return SimpleDialog(
-            title: const Text("Couldn't display URL:"),
+            title: Text(context.tr("Couldn't display URL:")),
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -110,7 +111,7 @@ class _TabbedComponentDemoScaffoldState extends State<TabbedComponentDemoScaffol
             Builder(
               builder: (BuildContext context) {
                 return IconButton(
-                  icon: const Icon(Icons.library_books, semanticLabel: 'Show documentation'),
+                  icon: Icon(Icons.library_books, semanticLabel: context.tr('Show documentation')),
                   onPressed: () => _showApiDocumentation(context),
                 );
               },
@@ -120,7 +121,7 @@ class _TabbedComponentDemoScaffoldState extends State<TabbedComponentDemoScaffol
                 builder: (BuildContext context) {
                   return IconButton(
                     icon: const Icon(Icons.code),
-                    tooltip: 'Show example code',
+                    tooltip: context.tr('Show example code'),
                     onPressed: () => _showExampleCode(context),
                   );
                 },
@@ -128,7 +129,7 @@ class _TabbedComponentDemoScaffoldState extends State<TabbedComponentDemoScaffol
           ],
           bottom: TabBar(
             isScrollable: widget.isScrollable,
-            tabs: widget.demos!.map<Widget>((ComponentDemoTabData data) => Tab(text: data.tabName)).toList(),
+            tabs: widget.demos!.map<Widget>((ComponentDemoTabData data) => Tab(text: context.tr(data.tabName!))).toList(),
           ),
         ),
         body: TabBarView(
@@ -140,7 +141,7 @@ class _TabbedComponentDemoScaffoldState extends State<TabbedComponentDemoScaffol
                 children: <Widget>[
                   Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: Text(demo.description!,
+                    child: Text(context.tr(demo.description!),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
@@ -173,7 +174,7 @@ class FullScreenCodeDialogState extends State<FullScreenCodeDialog> {
     getExampleCode(widget.exampleCodeTag, DefaultAssetBundle.of(context)).then((String? code) {
       if (mounted) {
         setState(() {
-          _exampleCode = code ?? 'Example code not found';
+          _exampleCode = code ?? context.tr('Example code not found');
         });
       }
     });
@@ -210,13 +211,13 @@ class FullScreenCodeDialogState extends State<FullScreenCodeDialog> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.clear,
-            semanticLabel: 'Close',
+            semanticLabel: context.tr('Close'),
           ),
           onPressed: () { Navigator.pop(context); },
         ),
-        title: const Text('Example code'),
+        title: Text(context.tr('Example code')),
       ),
       body: body,
     );
@@ -237,7 +238,7 @@ class MaterialDemoDocumentationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.library_books),
-      tooltip: 'API documentation',
+      tooltip: context.tr('API documentation'),
       onPressed: () => launchUrl(Uri.parse(documentationUrl!), mode: LaunchMode.inAppWebView),
     );
   }
@@ -258,7 +259,7 @@ class CupertinoDemoDocumentationButton extends StatelessWidget {
     return CupertinoButton(
       padding: EdgeInsets.zero,
       child: Semantics(
-        label: 'API documentation',
+        label: context.tr('API documentation'),
         child: const Icon(CupertinoIcons.book),
       ),
       onPressed: () => launchUrl(Uri.parse(documentationUrl!), mode: LaunchMode.inAppWebView),

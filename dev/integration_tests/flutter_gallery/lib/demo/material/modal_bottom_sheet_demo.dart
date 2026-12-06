@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class ModalBottomSheetDemo extends StatelessWidget {
   const ModalBottomSheetDemo({super.key});
@@ -15,17 +16,17 @@ class ModalBottomSheetDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Modal bottom sheet'),
+        title: Text(context.tr('Modal bottom sheet')),
         actions: <Widget>[MaterialDemoDocumentationButton(routeName)],
       ),
       body: Center(
         child: ElevatedButton(
-          child: const Text('SHOW BOTTOM SHEET'),
+          child: Text(context.tr('SHOW BOTTOM SHEET')),
           onPressed: () {
             showModalBottomSheet<void>(context: context, builder: (BuildContext context) {
               return Padding(
                 padding: const EdgeInsets.all(32.0),
-                child: Text('This is the modal bottom sheet. Slide down to dismiss.',
+                child: Text(context.tr('This is the modal bottom sheet. Slide down to dismiss.'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.secondary,

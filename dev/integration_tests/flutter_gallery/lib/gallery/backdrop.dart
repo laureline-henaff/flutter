@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../l10n/gallery_localizations.dart';
 
 const double _kFrontHeadingHeight = 32.0; // front layer beveled rectangle
 const double _kFrontClosedHeight = 92.0; // front layer height when closed
@@ -279,7 +280,7 @@ class _BackdropState extends State<Backdrop> with SingleTickerProviderStateMixin
               ),
               trailing: IconButton(
                 onPressed: _toggleFrontLayer,
-                tooltip: 'Toggle options page',
+                tooltip: context.tr('Toggle options page'),
                 icon: AnimatedIcon(
                   icon: AnimatedIcons.close_menu,
                   progress: _controller!,

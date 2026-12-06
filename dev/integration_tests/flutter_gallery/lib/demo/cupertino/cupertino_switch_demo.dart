@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoSwitchDemo extends StatefulWidget {
   const CupertinoSwitchDemo({super.key});
@@ -23,7 +24,7 @@ class _CupertinoSwitchDemoState extends State<CupertinoSwitchDemo> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Switch'),
+        middle: Text(context.tr('Switch')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.
@@ -57,28 +58,26 @@ class _CupertinoSwitchDemoState extends State<CupertinoSwitchDemo> {
                 ),
                 Semantics(
                   container: true,
-                  child: const Column(
+                  child: Column(
                     children: <Widget>[
-                      CupertinoSwitch(
+                      const CupertinoSwitch(
                         value: true,
                         onChanged: null,
                       ),
-                      Text(
-                        'Disabled - On'
+                      Text(context.tr('Disabled - On')
                       ),
                     ],
                   ),
                 ),
                 Semantics(
                   container: true,
-                  child: const Column(
+                  child: Column(
                     children: <Widget>[
-                      CupertinoSwitch(
+                      const CupertinoSwitch(
                         value: false,
                         onChanged: null,
                       ),
-                      Text(
-                        'Disabled - Off'
+                      Text(context.tr('Disabled - Off')
                       ),
                     ],
                   ),

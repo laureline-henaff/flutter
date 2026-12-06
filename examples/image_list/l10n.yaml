@@ -1,0 +1,8 @@
+# Options used by the localizations tool (`flutter gen-l10n`).
+arb-dir: lib/l10n
+header-file: header.txt
+output-class: ImageListStrings
+output-localization-file: image_list_strings.dart
+synthetic-package: false
+template-arb-file: image_list_en.arb
+nullable-getter: false

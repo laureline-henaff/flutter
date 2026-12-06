@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoButtonsDemo extends StatefulWidget {
   const CupertinoButtonsDemo({super.key});
@@ -22,7 +23,7 @@ class _CupertinoButtonDemoState extends State<CupertinoButtonsDemo> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Buttons'),
+        middle: Text(context.tr('Buttons')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.
@@ -34,11 +35,10 @@ class _CupertinoButtonDemoState extends State<CupertinoButtonsDemo> {
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Text(
-                  'iOS themed buttons are flat. They can have borders or backgrounds but '
-                  'only when necessary.'
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Text(context.tr('iOS themed buttons are flat. They can have borders or backgrounds but '
+                  'only when necessary.'),
                 ),
               ),
               Expanded(
@@ -55,29 +55,29 @@ class _CupertinoButtonDemoState extends State<CupertinoButtonsDemo> {
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           CupertinoButton(
-                            child: const Text('Cupertino Button'),
+                            child: Text(context.tr('Cupertino Button')),
                             onPressed: () {
                               setState(() { _pressedCount += 1; });
                             },
                           ),
-                          const CupertinoButton(
+                          CupertinoButton(
                             onPressed: null,
-                            child: Text('Disabled'),
+                            child: Text(context.tr('Disabled')),
                           ),
                         ],
                       ),
                     ),
                     const Padding(padding: EdgeInsets.all(12.0)),
                     CupertinoButton.filled(
-                      child: const Text('With Background'),
+                      child: Text(context.tr('With Background')),
                       onPressed: () {
                         setState(() { _pressedCount += 1; });
                       },
                     ),
                     const Padding(padding: EdgeInsets.all(12.0)),
-                    const CupertinoButton.filled(
+                    CupertinoButton.filled(
                       onPressed: null,
-                      child: Text('Disabled'),
+                      child: Text(context.tr('Disabled')),
                     ),
                   ],
                 ),

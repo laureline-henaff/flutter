@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/gallery_localizations.dart';
 import 'backdrop.dart';
 import 'demos.dart';
 
@@ -77,7 +78,7 @@ class _CategoryItem extends StatelessWidget {
               height: 48.0,
               alignment: Alignment.center,
               child: Text(
-                category!.name,
+                context.tr(category!.name),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium!.copyWith(
                   fontFamily: 'GoogleSans',
@@ -110,7 +111,7 @@ class _CategoriesPage extends StatelessWidget {
     return Semantics(
       scopesRoute: true,
       namesRoute: true,
-      label: 'categories',
+      label: context.tr('categories'),
       explicitChildNodes: true,
       child: SingleChildScrollView(
         key: const PageStorageKey<String>('categories'),
@@ -207,14 +208,14 @@ class _DemoItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Text(
-                    demo!.title,
+                    context.tr(demo!.title),
                     style: theme.textTheme.titleMedium!.copyWith(
                       color: isDark ? Colors.white : const Color(0xFF202124),
                     ),
                   ),
                   if (demo!.subtitle != null)
                     Text(
-                      demo!.subtitle!,
+                      context.tr(demo!.subtitle!),
                       style: theme.textTheme.bodyMedium!.copyWith(
                         color: isDark ? Colors.white : const Color(0xFF60646B)
                       ),
@@ -336,7 +337,7 @@ class _GalleryHomeState extends State<GalleryHome> with SingleTickerProviderStat
             setState(() => _category = null);
           },
           child: Backdrop(
-            backTitle: const Text('Options'),
+            backTitle: Text(context.tr('Options')),
             backLayer: widget.optionsPage,
             frontAction: AnimatedSwitcher(
               duration: _kFrontLayerSwitchDuration,
@@ -346,15 +347,15 @@ class _GalleryHomeState extends State<GalleryHome> with SingleTickerProviderStat
                 ? const _FlutterLogo()
                 : IconButton(
                   icon: const BackButtonIcon(),
-                  tooltip: 'Back',
+                  tooltip: context.tr('Back'),
                   onPressed: () => setState(() => _category = null),
                 ),
             ),
             frontTitle: AnimatedSwitcher(
               duration: _kFrontLayerSwitchDuration,
               child: _category == null
-                ? const Text('Flutter gallery')
-                : Text(_category!.name),
+                ? Text(context.tr('Flutter gallery'))
+                : Text(context.tr(_category!.name)),
             ),
             frontHeading: widget.testMode ? null : Container(height: 24.0),
             frontLayer: AnimatedSwitcher(
@@ -388,8 +389,8 @@ class _GalleryHomeState extends State<GalleryHome> with SingleTickerProviderStat
           home,
           FadeTransition(
             opacity: CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-            child: const Banner(
-              message: 'PREVIEW',
+            child: Banner(
+              message: context.tr('PREVIEW'),
               location: BannerLocation.topEnd,
             ),
           ),

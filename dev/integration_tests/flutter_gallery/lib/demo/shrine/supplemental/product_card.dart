@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:scoped_model/scoped_model.dart';
 
+import '../../../l10n/gallery_localizations.dart';
 import '../model/app_state_model.dart';
 import '../model/product.dart';
 
@@ -62,7 +63,7 @@ class ProductCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: <Widget>[
                     Text(
-                      product == null ? '' : product!.name,
+                      product == null ? '' : context.tr(product!.name),
                       style: theme.textTheme.labelLarge,
                       softWrap: false,
                       overflow: TextOverflow.ellipsis,

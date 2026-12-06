@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum _ReorderableListType {
   /// A list tile that contains a [CircleAvatar].
@@ -82,27 +83,27 @@ class _ListDemoState extends State<ReorderableListDemo> {
             children: <Widget>[
               CheckboxListTile(
                 dense: true,
-                title: const Text('Reverse'),
+                title: Text(context.tr('Reverse')),
                 value: _reverse,
                 onChanged: changeReverse,
               ),
               RadioListTile<_ReorderableListType>(
                 dense: true,
-                title: const Text('Horizontal Avatars'),
+                title: Text(context.tr('Horizontal Avatars')),
                 value: _ReorderableListType.horizontalAvatar,
                 groupValue: _itemType,
                 onChanged: changeItemType,
               ),
               RadioListTile<_ReorderableListType>(
                 dense: true,
-                title: const Text('Vertical Avatars'),
+                title: Text(context.tr('Vertical Avatars')),
                 value: _ReorderableListType.verticalAvatar,
                 groupValue: _itemType,
                 onChanged: changeItemType,
               ),
               RadioListTile<_ReorderableListType>(
                 dense: true,
-                title: const Text('Three-line'),
+                title: Text(context.tr('Three-line')),
                 value: _ReorderableListType.threeLine,
                 groupValue: _itemType,
                 onChanged: changeItemType,
@@ -124,8 +125,7 @@ class _ListDemoState extends State<ReorderableListDemo> {
   }
 
   Widget buildListTile(_ListItem item) {
-    const Widget secondary = Text(
-      'Even more additional list item information appears on line three.',
+    final Widget secondary = Text(context.tr('Even more additional list item information appears on line three.'),
     );
     late Widget listTile;
     switch (_itemType) {
@@ -139,7 +139,7 @@ class _ListDemoState extends State<ReorderableListDemo> {
               item.checkState = newValue;
             });
           },
-          title: Text('This item represents ${item.value}.'),
+          title: Text(context.tr('This item represents {value}.', <String, Object>{'value': item.value})),
           subtitle: secondary,
           secondary: const Icon(Icons.drag_handle),
         );
@@ -179,12 +179,12 @@ class _ListDemoState extends State<ReorderableListDemo> {
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
-        title: const Text('Reorderable list'),
+        title: Text(context.tr('Reorderable list')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ReorderableListDemo.routeName),
           IconButton(
             icon: const Icon(Icons.sort_by_alpha),
-            tooltip: 'Sort',
+            tooltip: context.tr('Sort'),
             onPressed: () {
               setState(() {
                 _reverseSort = !_reverseSort;
@@ -198,7 +198,7 @@ class _ListDemoState extends State<ReorderableListDemo> {
                   ? Icons.more_horiz
                   : Icons.more_vert,
             ),
-            tooltip: 'Show menu',
+            tooltip: context.tr('Show menu'),
             onPressed: _bottomSheet == null ? _showConfigurationSheet : null,
           ),
         ],
@@ -209,7 +209,7 @@ class _ListDemoState extends State<ReorderableListDemo> {
           header: _itemType != _ReorderableListType.threeLine
               ? Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Text('Header of the list', style: Theme.of(context).textTheme.headlineSmall))
+                  child: Text(context.tr('Header of the list'), style: Theme.of(context).textTheme.headlineSmall))
               : null,
           onReorder: _onReorder,
           reverse: _reverse!,
