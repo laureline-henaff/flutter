@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class TextFormFieldDemo extends StatefulWidget {
   const TextFormFieldDemo({ super.key });
@@ -75,7 +76,7 @@ class _PasswordFieldState extends State<PasswordField> {
           },
           child: Icon(
             _obscureText ? Icons.visibility : Icons.visibility_off,
-            semanticLabel: _obscureText ? 'show password' : 'hide password',
+            semanticLabel: context.tr(_obscureText ? 'show password' : 'hide password'),
           ),
         ),
       ),
@@ -103,21 +104,21 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
     final FormState form = _formKey.currentState!;
     if (!form.validate()) {
       _autovalidateMode = AutovalidateMode.always; // Start validating on every change.
-      showInSnackBar('Please fix the errors in red before submitting.');
+      showInSnackBar(context.tr('Please fix the errors in red before submitting.'));
     } else {
       form.save();
-      showInSnackBar("${person.name}'s phone number is ${person.phoneNumber}");
+      showInSnackBar(context.tr("{name}'s phone number is {phone}", <String, Object?>{'name': person.name, 'phone': person.phoneNumber}));
     }
   }
 
   String? _validateName(String? value) {
     _formWasEdited = true;
     if (value!.isEmpty) {
-      return 'Name is required.';
+      return context.tr('Name is required.');
     }
     final RegExp nameExp = RegExp(r'^[A-Za-z ]+$');
     if (!nameExp.hasMatch(value)) {
-      return 'Please enter only alphabetical characters.';
+      return context.tr('Please enter only alphabetical characters.');
     }
     return null;
   }
@@ -126,7 +127,7 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
     _formWasEdited = true;
     final RegExp phoneExp = RegExp(r'^\(\d\d\d\) \d\d\d\-\d\d\d\d$');
     if (!phoneExp.hasMatch(value!)) {
-      return '(###) ###-#### - Enter a US phone number.';
+      return context.tr('(###) ###-#### - Enter a US phone number.');
     }
     return null;
   }
@@ -135,10 +136,10 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
     _formWasEdited = true;
     final FormFieldState<String> passwordField = _passwordFieldKey.currentState!;
     if (passwordField.value == null || passwordField.value!.isEmpty) {
-      return 'Please enter a password.';
+      return context.tr('Please enter a password.');
     }
     if (passwordField.value != value) {
-      return "The passwords don't match";
+      return context.tr("The passwords don't match");
     }
     return null;
   }
@@ -152,15 +153,15 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('This form has errors'),
-          content: const Text('Really leave this form?'),
+          title: Text(context.tr('This form has errors')),
+          content: Text(context.tr('Really leave this form?')),
           actions: <Widget> [
             TextButton(
-              child: const Text('YES'),
+              child: Text(context.tr('YES')),
               onPressed: () { Navigator.of(context).pop(true); },
             ),
             TextButton(
-              child: const Text('NO'),
+              child: Text(context.tr('NO')),
               onPressed: () { Navigator.of(context).pop(false); },
             ),
           ],
@@ -182,7 +183,7 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
     return Scaffold(
       drawerDragStartBehavior: DragStartBehavior.down,
       appBar: AppBar(
-        title: const Text('Text fields'),
+        title: Text(context.tr('Text fields')),
         actions: <Widget>[MaterialDemoDocumentationButton(TextFormFieldDemo.routeName)],
       ),
       body: SafeArea(
@@ -204,24 +205,24 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
                   const SizedBox(height: 24.0),
                   TextFormField(
                     textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(
-                      border: UnderlineInputBorder(),
+                    decoration: InputDecoration(
+                      border: const UnderlineInputBorder(),
                       filled: true,
-                      icon: Icon(Icons.person),
-                      hintText: 'What do people call you?',
-                      labelText: 'Name *',
+                      icon: const Icon(Icons.person),
+                      hintText: context.tr('What do people call you?'),
+                      labelText: context.tr('Name *'),
                     ),
                     onSaved: (String? value) { person.name = value; },
                     validator: _validateName,
                   ),
                   const SizedBox(height: 24.0),
                   TextFormField(
-                    decoration: const InputDecoration(
-                      border: UnderlineInputBorder(),
+                    decoration: InputDecoration(
+                      border: const UnderlineInputBorder(),
                       filled: true,
-                      icon: Icon(Icons.phone),
-                      hintText: 'Where can we reach you?',
-                      labelText: 'Phone Number *',
+                      icon: const Icon(Icons.phone),
+                      hintText: context.tr('Where can we reach you?'),
+                      labelText: context.tr('Phone Number *'),
                       prefixText: '+1',
                     ),
                     keyboardType: TextInputType.phone,
@@ -236,42 +237,42 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
                   ),
                   const SizedBox(height: 24.0),
                   TextFormField(
-                    decoration: const InputDecoration(
-                      border: UnderlineInputBorder(),
+                    decoration: InputDecoration(
+                      border: const UnderlineInputBorder(),
                       filled: true,
-                      icon: Icon(Icons.email),
-                      hintText: 'Your email address',
-                      labelText: 'E-mail',
+                      icon: const Icon(Icons.email),
+                      hintText: context.tr('Your email address'),
+                      labelText: context.tr('E-mail'),
                     ),
                     keyboardType: TextInputType.emailAddress,
                     onSaved: (String? value) { person.email = value; },
                   ),
                   const SizedBox(height: 24.0),
                   TextFormField(
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Tell us about yourself (e.g., write down what you do or what hobbies you have)',
-                      helperText: 'Keep it short, this is just a demo.',
-                      labelText: 'Life story',
+                    decoration: InputDecoration(
+                      border: const OutlineInputBorder(),
+                      hintText: context.tr('Tell us about yourself (e.g., write down what you do or what hobbies you have)'),
+                      helperText: context.tr('Keep it short, this is just a demo.'),
+                      labelText: context.tr('Life story'),
                     ),
                     maxLines: 3,
                   ),
                   const SizedBox(height: 24.0),
                   TextFormField(
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: 'Salary',
+                    decoration: InputDecoration(
+                      border: const OutlineInputBorder(),
+                      labelText: context.tr('Salary'),
                       prefixText: r'$',
-                      suffixText: 'USD',
-                      suffixStyle: TextStyle(color: Colors.green),
+                      suffixText: context.tr('USD'),
+                      suffixStyle: const TextStyle(color: Colors.green),
                     ),
                   ),
                   const SizedBox(height: 24.0),
                   PasswordField(
                     fieldKey: _passwordFieldKey,
-                    helperText: 'No more than 8 characters.',
-                    labelText: 'Password *',
+                    helperText: context.tr('No more than 8 characters.'),
+                    labelText: context.tr('Password *'),
                     onFieldSubmitted: (String value) {
                       setState(() {
                         person.password = value;
@@ -281,10 +282,10 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
                   const SizedBox(height: 24.0),
                   TextFormField(
                     enabled: person.password.isNotEmpty,
-                    decoration: const InputDecoration(
-                      border: UnderlineInputBorder(),
+                    decoration: InputDecoration(
+                      border: const UnderlineInputBorder(),
                       filled: true,
-                      labelText: 'Re-type password',
+                      labelText: context.tr('Re-type password'),
                     ),
                     maxLength: 8,
                     obscureText: true,
@@ -294,12 +295,11 @@ class TextFormFieldDemoState extends State<TextFormFieldDemo> {
                   Center(
                     child: ElevatedButton(
                       onPressed: _handleSubmitted,
-                      child: const Text('SUBMIT'),
+                      child: Text(context.tr('SUBMIT')),
                     ),
                   ),
                   const SizedBox(height: 24.0),
-                  Text(
-                    '* indicates required field',
+                  Text(context.tr('* indicates required field'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 24.0),

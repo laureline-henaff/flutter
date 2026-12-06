@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import '../l10n/gallery_localizations.dart';
 
 class VideoCard extends StatelessWidget {
   const VideoCard({ super.key, this.controller, this.title, this.subtitle });
@@ -322,7 +323,7 @@ class _VideoDemoState extends State<VideoDemo> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Videos'),
+        title: Text(context.tr('Videos')),
       ),
       body: isSupported
           ? Scrollbar(
@@ -330,13 +331,13 @@ class _VideoDemoState extends State<VideoDemo> with SingleTickerProviderStateMix
                 primary: true,
                 children: <Widget>[
                   VideoCard(
-                    title: 'Butterfly',
-                    subtitle: '… flutters by',
+                    title: context.tr('Butterfly'),
+                    subtitle: context.tr('… flutters by'),
                     controller: butterflyController,
                   ),
                   VideoCard(
-                    title: 'Bee',
-                    subtitle: '… gently buzzing',
+                    title: context.tr('Bee'),
+                    subtitle: context.tr('… gently buzzing'),
                     controller: beeController,
                   ),
                 ],

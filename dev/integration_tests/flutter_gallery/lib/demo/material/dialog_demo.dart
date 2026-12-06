@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 import 'full_screen_dialog_demo.dart';
 
 enum DialogDemoAction {
@@ -73,7 +74,7 @@ class DialogDemoState extends State<DialogDemo> {
     .then((T? value) { // The value passed to Navigator.pop() or null.
       if (context.mounted && value != null) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('You selected: $value'),
+          content: Text(context.tr('You selected: {value}', <String, Object>{'value': context.tr('$value')})),
         ));
       }
     });
@@ -86,14 +87,14 @@ class DialogDemoState extends State<DialogDemo> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dialogs'),
+        title: Text(context.tr('Dialogs')),
         actions: <Widget>[MaterialDemoDocumentationButton(DialogDemo.routeName)],
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 72.0),
         children: <Widget>[
           ElevatedButton(
-            child: const Text('ALERT'),
+            child: Text(context.tr('ALERT')),
             onPressed: () {
               showDemoDialog<DialogDemoAction>(
                 context: context,
@@ -104,11 +105,11 @@ class DialogDemoState extends State<DialogDemo> {
                   ),
                   actions: <Widget>[
                     TextButton(
-                      child: const Text('CANCEL'),
+                      child: Text(context.tr('CANCEL')),
                       onPressed: () { Navigator.pop(context, DialogDemoAction.cancel); },
                     ),
                     TextButton(
-                      child: const Text('DISCARD'),
+                      child: Text(context.tr('DISCARD')),
                       onPressed: () { Navigator.pop(context, DialogDemoAction.discard); },
                     ),
                   ],
@@ -117,23 +118,23 @@ class DialogDemoState extends State<DialogDemo> {
             },
           ),
           ElevatedButton(
-            child: const Text('ALERT WITH TITLE'),
+            child: Text(context.tr('ALERT WITH TITLE')),
             onPressed: () {
               showDemoDialog<DialogDemoAction>(
                 context: context,
                 child: AlertDialog(
-                  title: const Text("Use Google's location service?"),
+                  title: Text(context.tr("Use Google's location service?")),
                   content: Text(
                     _alertWithTitleText,
                     style: dialogTextStyle,
                   ),
                   actions: <Widget>[
                     TextButton(
-                      child: const Text('DISAGREE'),
+                      child: Text(context.tr('DISAGREE')),
                       onPressed: () { Navigator.pop(context, DialogDemoAction.disagree); },
                     ),
                     TextButton(
-                      child: const Text('AGREE'),
+                      child: Text(context.tr('AGREE')),
                       onPressed: () { Navigator.pop(context, DialogDemoAction.agree); },
                     ),
                   ],
@@ -142,28 +143,28 @@ class DialogDemoState extends State<DialogDemo> {
             },
           ),
           ElevatedButton(
-            child: const Text('SIMPLE'),
+            child: Text(context.tr('SIMPLE')),
             onPressed: () {
               showDemoDialog<String>(
                 context: context,
                 child: SimpleDialog(
-                  title: const Text('Set backup account'),
+                  title: Text(context.tr('Set backup account')),
                   children: <Widget>[
                     DialogDemoItem(
                       icon: Icons.account_circle,
                       color: theme.primaryColor,
-                      text: 'username@gmail.com',
+                      text: context.tr('username@gmail.com'),
                       onPressed: () { Navigator.pop(context, 'username@gmail.com'); },
                     ),
                     DialogDemoItem(
                       icon: Icons.account_circle,
                       color: theme.primaryColor,
-                      text: 'user02@gmail.com',
+                      text: context.tr('user02@gmail.com'),
                       onPressed: () { Navigator.pop(context, 'user02@gmail.com'); },
                     ),
                     DialogDemoItem(
                       icon: Icons.add_circle,
-                      text: 'add account',
+                      text: context.tr('add account'),
                       color: theme.disabledColor,
                     ),
                   ],
@@ -172,7 +173,7 @@ class DialogDemoState extends State<DialogDemo> {
             },
           ),
           ElevatedButton(
-            child: const Text('CONFIRMATION'),
+            child: Text(context.tr('CONFIRMATION')),
             onPressed: () {
               showTimePicker(
                 context: context,
@@ -185,14 +186,14 @@ class DialogDemoState extends State<DialogDemo> {
                 if (value != null && value != _selectedTime) {
                   _selectedTime = value;
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text('You selected: ${value.format(context)}'),
+                    content: Text(context.tr('You selected: {value}', <String, Object>{'value': value.format(context)})),
                   ));
                 }
               });
             },
           ),
           ElevatedButton(
-            child: const Text('FULLSCREEN'),
+            child: Text(context.tr('FULLSCREEN')),
             onPressed: () {
               Navigator.push(context, MaterialPageRoute<DismissDialogAction>(
                 builder: (BuildContext context) => const FullScreenDialogDemo(),

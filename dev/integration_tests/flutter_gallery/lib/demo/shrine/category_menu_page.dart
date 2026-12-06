@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:scoped_model/scoped_model.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'colors.dart';
 import 'model/app_state_model.dart';
 import 'model/product.dart';
@@ -18,7 +19,7 @@ class CategoryMenuPage extends StatelessWidget {
   final VoidCallback? onCategoryTap;
 
   Widget _buildCategory(Category category, BuildContext context) {
-    final String categoryString = category.toString().replaceAll('Category.', '').toUpperCase();
+    final String categoryString = context.tr(category.toString().replaceAll('Category.', '').toUpperCase());
     final ThemeData theme = Theme.of(context);
     return ScopedModelDescendant<AppStateModel>(
       builder: (BuildContext context, Widget? child, AppStateModel model) =>

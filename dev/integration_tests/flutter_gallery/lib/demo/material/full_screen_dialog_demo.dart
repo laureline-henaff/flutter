@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import '../../l10n/gallery_localizations.dart';
 
 // This demo is based on
 // https://material.io/design/components/dialogs.html#full-screen-dialog
@@ -122,13 +123,12 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Text(
-            'Discard new event?',
+          content: Text(context.tr('Discard new event?'),
             style: dialogTextStyle,
           ),
           actions: <Widget>[
             TextButton(
-              child: const Text('CANCEL'),
+              child: Text(context.tr('CANCEL')),
               onPressed: () {
                 // Pop the confirmation dialog and indicate that the page should
                 // not be popped.
@@ -136,7 +136,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
               },
             ),
             TextButton(
-              child: const Text('DISCARD'),
+              child: Text(context.tr('DISCARD')),
               onPressed: () {
                 // Pop the confirmation dialog and indicate that the page should
                 // be popped, too.
@@ -166,7 +166,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
         title: Text(_hasName ? _eventName : 'Event Name TBD'),
         actions: <Widget> [
           TextButton(
-            child: Text('SAVE', style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white)),
+            child: Text(context.tr('SAVE'), style: theme.textTheme.bodyMedium!.copyWith(color: Colors.white)),
             onPressed: () {
               Navigator.pop(context, DismissDialogAction.save);
             },
@@ -185,8 +185,8 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 alignment: Alignment.bottomLeft,
                 child: TextField(
-                  decoration: const InputDecoration(
-                    labelText: 'Event name',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Event name'),
                     filled: true,
                   ),
                   style: theme.textTheme.headlineSmall,
@@ -204,9 +204,9 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 alignment: Alignment.bottomLeft,
                 child: TextField(
-                  decoration: const InputDecoration(
-                    labelText: 'Location',
-                    hintText: 'Where is the event?',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Location'),
+                    hintText: context.tr('Where is the event?'),
                     filled: true,
                   ),
                   onChanged: (String value) {
@@ -219,7 +219,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('From', style: theme.textTheme.bodySmall),
+                  Text(context.tr('From'), style: theme.textTheme.bodySmall),
                   DateTimeItem(
                     dateTime: _fromDateTime,
                     onChanged: (DateTime value) {
@@ -234,7 +234,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('To', style: theme.textTheme.bodySmall),
+                  Text(context.tr('To'), style: theme.textTheme.bodySmall),
                   DateTimeItem(
                     dateTime: _toDateTime,
                     onChanged: (DateTime value) {
@@ -244,7 +244,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
                       });
                     },
                   ),
-                  const Text('All-day'),
+                  Text(context.tr('All-day')),
                 ],
               ),
               Container(
@@ -262,7 +262,7 @@ class FullScreenDialogDemoState extends State<FullScreenDialogDemo> {
                         });
                       },
                     ),
-                    const Text('All-day'),
+                    Text(context.tr('All-day')),
                   ],
                 ),
               ),

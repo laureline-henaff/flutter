@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../l10n/gallery_localizations.dart';
 
 class _LinkTextSpan extends TextSpan {
 
@@ -37,7 +38,7 @@ void showGalleryAboutDialog(BuildContext context) {
 
   showAboutDialog(
     context: context,
-    applicationVersion: 'January 2019',
+    applicationVersion: context.tr('January 2019'),
     applicationIcon: const FlutterLogo(),
     applicationLegalese: '© 2014 The Flutter Authors',
     children: <Widget>[
@@ -48,12 +49,17 @@ void showGalleryAboutDialog(BuildContext context) {
             children: <TextSpan>[
               TextSpan(
                 style: aboutTextStyle,
-                text: 'Flutter is an open-source project to help developers '
-                      'build high-performance, high-fidelity, mobile apps for '
-                      '${defaultTargetPlatform == TargetPlatform.iOS ? 'multiple platforms' : 'iOS and Android'} '
-                      'from a single codebase. This design lab is a playground '
-                      "and showcase of Flutter's many widgets, behaviors, "
-                      'animations, layouts, and more. Learn more about Flutter at ',
+                text: context.tr(
+                  'Flutter is an open-source project to help developers '
+                  'build high-performance, high-fidelity, mobile apps for '
+                  '{platforms} '
+                  'from a single codebase. This design lab is a playground '
+                  "and showcase of Flutter's many widgets, behaviors, "
+                  'animations, layouts, and more. Learn more about Flutter at ',
+                  <String, Object>{
+                    'platforms': context.tr(defaultTargetPlatform == TargetPlatform.iOS ? 'multiple platforms' : 'iOS and Android'),
+                  },
+                ),
               ),
               _LinkTextSpan(
                 style: linkStyle,
@@ -61,12 +67,12 @@ void showGalleryAboutDialog(BuildContext context) {
               ),
               TextSpan(
                 style: aboutTextStyle,
-                text: '.\n\nTo see the source code for this app, please visit the ',
+                text: context.tr('.\n\nTo see the source code for this app, please visit the '),
               ),
               _LinkTextSpan(
                 style: linkStyle,
                 url: 'https://goo.gl/iv1p4G',
-                text: 'flutter github repo',
+                text: context.tr('flutter github repo'),
               ),
               TextSpan(
                 style: aboutTextStyle,

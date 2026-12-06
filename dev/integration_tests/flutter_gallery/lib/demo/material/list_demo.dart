@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum _MaterialListType {
   /// A list tile that contains a single line of text.
@@ -63,7 +64,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('One-line'),
+                title: Text(context.tr('One-line')),
                 trailing: Radio<_MaterialListType>(
                   value: _showAvatars! ? _MaterialListType.oneLineWithAvatar : _MaterialListType.oneLine,
                   groupValue: _itemType,
@@ -74,7 +75,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Two-line'),
+                title: Text(context.tr('Two-line')),
                 trailing: Radio<_MaterialListType>(
                   value: _MaterialListType.twoLine,
                   groupValue: _itemType,
@@ -85,7 +86,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Three-line'),
+                title: Text(context.tr('Three-line')),
                 trailing: Radio<_MaterialListType>(
                   value: _MaterialListType.threeLine,
                   groupValue: _itemType,
@@ -96,7 +97,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Show avatar'),
+                title: Text(context.tr('Show avatar')),
                 trailing: Checkbox(
                   value: _showAvatars,
                   onChanged: (bool? value) {
@@ -114,7 +115,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Show icon'),
+                title: Text(context.tr('Show icon')),
                 trailing: Checkbox(
                   value: _showIcons,
                   onChanged: (bool? value) {
@@ -132,7 +133,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Show dividers'),
+                title: Text(context.tr('Show dividers')),
                 trailing: Checkbox(
                   value: _showDividers,
                   onChanged: (bool? value) {
@@ -150,7 +151,7 @@ class _ListDemoState extends State<ListDemo> {
             MergeSemantics(
               child: ListTile(
                 dense: true,
-                title: const Text('Dense layout'),
+                title: Text(context.tr('Dense layout')),
                 trailing: Checkbox(
                   value: _dense,
                   onChanged: (bool? value) {
@@ -194,8 +195,8 @@ class _ListDemoState extends State<ListDemo> {
         isThreeLine: _itemType == _MaterialListType.threeLine,
         dense: _dense,
         leading: _showAvatars != null ? ExcludeSemantics(child: CircleAvatar(child: Text(item))) : null,
-        title: Text('This item represents $item.'),
-        subtitle: subtitle != null ? Text(subtitle) : null,
+        title: Text(context.tr('This item represents {value}.', <String, Object>{'value': item})),
+        subtitle: subtitle != null ? Text(context.tr(subtitle)) : null,
         trailing: _showIcons != null ? Icon(Icons.info, color: Theme.of(context).disabledColor) : null,
       ),
     );
@@ -203,7 +204,7 @@ class _ListDemoState extends State<ListDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final String layoutText = _dense != null ? ' \u2013 Dense' : '';
+    final String layoutText = _dense != null ? ' \u2013 ${context.tr('Dense')}' : '';
     final String? itemTypeText = switch (_itemType) {
       _MaterialListType.oneLine || _MaterialListType.oneLineWithAvatar => 'Single-line',
       _MaterialListType.twoLine => 'Two-line',
@@ -219,12 +220,12 @@ class _ListDemoState extends State<ListDemo> {
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
-        title: Text('Scrolling list\n$itemTypeText$layoutText'),
+        title: Text('${context.tr('Scrolling list')}\n${itemTypeText == null ? '' : context.tr(itemTypeText)}$layoutText'),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ListDemo.routeName),
           IconButton(
             icon: const Icon(Icons.sort_by_alpha),
-            tooltip: 'Sort',
+            tooltip: context.tr('Sort'),
             onPressed: () {
               setState(() {
                 _reverseSort = !_reverseSort;
@@ -238,7 +239,7 @@ class _ListDemoState extends State<ListDemo> {
                   ? Icons.more_horiz
                   : Icons.more_vert,
             ),
-            tooltip: 'Show menu',
+            tooltip: context.tr('Show menu'),
             onPressed: _bottomSheet == null ? _showConfigurationSheet : null,
           ),
         ],

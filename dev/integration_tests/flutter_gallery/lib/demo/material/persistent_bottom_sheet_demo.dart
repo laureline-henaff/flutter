@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class PersistentBottomSheetDemo extends StatefulWidget {
   const PersistentBottomSheetDemo({super.key});
@@ -38,7 +39,7 @@ class _PersistentBottomSheetDemoState extends State<PersistentBottomSheetDemo> {
         ),
         child: Padding(
           padding: const EdgeInsets.all(32.0),
-          child: Text('This is a Material persistent bottom sheet. Drag downwards to dismiss it.',
+          child: Text(context.tr('This is a Material persistent bottom sheet. Drag downwards to dismiss it.'),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: themeData.colorScheme.secondary,
@@ -62,13 +63,13 @@ class _PersistentBottomSheetDemoState extends State<PersistentBottomSheetDemo> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: const Text('You tapped the floating action button.'),
+          content: Text(context.tr('You tapped the floating action button.')),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('OK'),
+              child: Text(context.tr('OK')),
             ),
           ],
         );
@@ -81,7 +82,7 @@ class _PersistentBottomSheetDemoState extends State<PersistentBottomSheetDemo> {
     return Scaffold(
       key: _scaffoldKey,
       appBar: AppBar(
-        title: const Text('Persistent bottom sheet'),
+        title: Text(context.tr('Persistent bottom sheet')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(PersistentBottomSheetDemo.routeName),
         ],
@@ -89,15 +90,15 @@ class _PersistentBottomSheetDemoState extends State<PersistentBottomSheetDemo> {
       floatingActionButton: FloatingActionButton(
         onPressed: _showMessage,
         backgroundColor: Colors.redAccent,
-        child: const Icon(
+        child: Icon(
           Icons.add,
-          semanticLabel: 'Add',
+          semanticLabel: context.tr('Add'),
         ),
       ),
       body: Center(
         child: ElevatedButton(
           onPressed: _showBottomSheetCallback,
-          child: const Text('SHOW BOTTOM SHEET'),
+          child: Text(context.tr('SHOW BOTTOM SHEET')),
         ),
       ),
     );

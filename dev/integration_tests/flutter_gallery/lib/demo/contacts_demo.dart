@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../l10n/gallery_localizations.dart';
 
 class _ContactCategory extends StatelessWidget {
   const _ContactCategory({ this.icon, this.children });
@@ -63,8 +64,8 @@ class _ContactItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  ...lines.sublist(0, lines.length - 1).map<Widget>((String line) => Text(line)),
-                  Text(lines.last, style: themeData.textTheme.bodySmall),
+                  ...lines.sublist(0, lines.length - 1).map<Widget>((String line) => Text(context.tr(line))),
+                  Text(context.tr(lines.last), style: themeData.textTheme.bodySmall),
                 ],
               ),
             ),
@@ -120,10 +121,10 @@ class ContactsDemoState extends State<ContactsDemo> {
               actions: <Widget>[
                 IconButton(
                   icon: const Icon(Icons.create),
-                  tooltip: 'Edit',
+                  tooltip: context.tr('Edit'),
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                      content: Text("Editing isn't supported in this screen."),
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text(context.tr("Editing isn't supported in this screen.")),
                     ));
                   },
                 ),
@@ -134,27 +135,27 @@ class ContactsDemoState extends State<ContactsDemo> {
                     });
                   },
                   itemBuilder: (BuildContext context) => <PopupMenuItem<AppBarBehavior>>[
-                    const PopupMenuItem<AppBarBehavior>(
+                    PopupMenuItem<AppBarBehavior>(
                       value: AppBarBehavior.normal,
-                      child: Text('App bar scrolls away'),
+                      child: Text(context.tr('App bar scrolls away')),
                     ),
-                    const PopupMenuItem<AppBarBehavior>(
+                    PopupMenuItem<AppBarBehavior>(
                       value: AppBarBehavior.pinned,
-                      child: Text('App bar stays put'),
+                      child: Text(context.tr('App bar stays put')),
                     ),
-                    const PopupMenuItem<AppBarBehavior>(
+                    PopupMenuItem<AppBarBehavior>(
                       value: AppBarBehavior.floating,
-                      child: Text('App bar floats'),
+                      child: Text(context.tr('App bar floats')),
                     ),
-                    const PopupMenuItem<AppBarBehavior>(
+                    PopupMenuItem<AppBarBehavior>(
                       value: AppBarBehavior.snapping,
-                      child: Text('App bar snaps'),
+                      child: Text(context.tr('App bar snaps')),
                     ),
                   ],
                 ),
               ],
               flexibleSpace: FlexibleSpaceBar(
-                title: const Text('Ali Connors'),
+                title: Text(context.tr('Ali Connors')),
                 background: Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
@@ -188,10 +189,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                     children: <Widget>[
                       _ContactItem(
                         icon: Icons.message,
-                        tooltip: 'Send message',
+                        tooltip: context.tr('Send message'),
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                            content: Text('Pretend that this opened your SMS application.'),
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(context.tr('Pretend that this opened your SMS application.')),
                           ));
                         },
                         lines: const <String>[
@@ -201,10 +202,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                       ),
                       _ContactItem(
                         icon: Icons.message,
-                        tooltip: 'Send message',
+                        tooltip: context.tr('Send message'),
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                            content: Text('A messaging app appears.'),
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(context.tr('A messaging app appears.')),
                           ));
                         },
                         lines: const <String>[
@@ -214,10 +215,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                       ),
                       _ContactItem(
                         icon: Icons.message,
-                        tooltip: 'Send message',
+                        tooltip: context.tr('Send message'),
                         onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                            content: Text('Imagine if you will, a messaging application.'),
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                            content: Text(context.tr('Imagine if you will, a messaging application.')),
                           ));
                         },
                         lines: const <String>[
@@ -233,10 +234,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                   children: <Widget>[
                     _ContactItem(
                       icon: Icons.email,
-                      tooltip: 'Send personal e-mail',
+                      tooltip: context.tr('Send personal e-mail'),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('Here, your e-mail application would open.'),
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('Here, your e-mail application would open.')),
                         ));
                       },
                       lines: const <String>[
@@ -246,10 +247,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                     ),
                     _ContactItem(
                       icon: Icons.email,
-                      tooltip: 'Send work e-mail',
+                      tooltip: context.tr('Send work e-mail'),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('Summon your favorite e-mail application here.'),
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('Summon your favorite e-mail application here.')),
                         ));
                       },
                       lines: const <String>[
@@ -264,10 +265,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                   children: <Widget>[
                     _ContactItem(
                       icon: Icons.map,
-                      tooltip: 'Open map',
+                      tooltip: context.tr('Open map'),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('This would show a map of San Francisco.'),
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('This would show a map of San Francisco.')),
                         ));
                       },
                       lines: const <String>[
@@ -278,10 +279,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                     ),
                     _ContactItem(
                       icon: Icons.map,
-                      tooltip: 'Open map',
+                      tooltip: context.tr('Open map'),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('This would show a map of Mountain View.'),
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('This would show a map of Mountain View.')),
                         ));
                       },
                       lines: const <String>[
@@ -292,10 +293,10 @@ class ContactsDemoState extends State<ContactsDemo> {
                     ),
                     _ContactItem(
                       icon: Icons.map,
-                      tooltip: 'Open map',
+                      tooltip: context.tr('Open map'),
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                          content: Text('This would also show a map, if this was not a demo.'),
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text(context.tr('This would also show a map, if this was not a demo.')),
                         ));
                       },
                       lines: const <String>[

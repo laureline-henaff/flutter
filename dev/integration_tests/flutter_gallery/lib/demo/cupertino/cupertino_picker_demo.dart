@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 import 'cupertino_navigation_demo.dart' show coolColorNames;
 
 const double _kPickerSheetHeight = 216.0;
@@ -128,7 +129,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
       },
       child: _Menu(
         children: <Widget>[
-          const Text('Favorite Color'),
+          Text(context.tr('Favorite Color')),
           Text(
             coolColorNames[_selectedColorIndex],
             style: TextStyle(color: CupertinoDynamicColor.resolve(CupertinoColors.inactiveGray, context)),
@@ -159,7 +160,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
       },
       child: _Menu(
         children: <Widget>[
-          const Text('Countdown Timer'),
+          Text(context.tr('Countdown Timer')),
           Text(
             '${timer.inHours}:'
                 '${(timer.inMinutes % 60).toString().padLeft(2,'0')}:'
@@ -193,7 +194,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
       },
       child: _Menu(
         children: <Widget>[
-          const Text('Date'),
+          Text(context.tr('Date')),
           Text(
             DateFormat.yMMMMd().format(date),
             style: TextStyle(color: CupertinoDynamicColor.resolve(CupertinoColors.inactiveGray, context)),
@@ -225,7 +226,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
       },
       child: _Menu(
         children: <Widget>[
-          const Text('Time'),
+          Text(context.tr('Time')),
           Text(
             DateFormat.jm().format(time),
             style: TextStyle(color: CupertinoDynamicColor.resolve(CupertinoColors.inactiveGray, context)),
@@ -256,7 +257,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
       },
       child: _Menu(
         children: <Widget>[
-          const Text('Date and Time'),
+          Text(context.tr('Date and Time')),
           Text(
             DateFormat.yMMMd().add_jm().format(dateTime),
             style: TextStyle(color: CupertinoDynamicColor.resolve(CupertinoColors.inactiveGray, context)),
@@ -270,7 +271,7 @@ class _CupertinoPickerDemoState extends State<CupertinoPickerDemo> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Picker'),
+        middle: Text(context.tr('Picker')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.

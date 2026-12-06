@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class ElevationDemo extends StatefulWidget {
   const ElevationDemo({super.key});
@@ -52,11 +53,11 @@ class _ElevationDemoState extends State<ElevationDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Elevation'),
+        title: Text(context.tr('Elevation')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(ElevationDemo.routeName),
           IconButton(
-            tooltip: 'Toggle elevation',
+            tooltip: context.tr('Toggle elevation'),
             icon: const Icon(Icons.sentiment_very_satisfied),
             onPressed: () {
               setState(() => _showElevation = !_showElevation);

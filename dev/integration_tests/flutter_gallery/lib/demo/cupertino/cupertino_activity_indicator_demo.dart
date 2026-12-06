@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoProgressIndicatorDemo extends StatelessWidget {
   const CupertinoProgressIndicatorDemo({super.key});
@@ -19,7 +20,7 @@ class CupertinoProgressIndicatorDemo extends StatelessWidget {
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.
         previousPageTitle: 'Cupertino',
-        middle: const Text('Activity Indicator'),
+        middle: Text(context.tr('Activity Indicator')),
         trailing: CupertinoDemoDocumentationButton(routeName),
       ),
       child: const Center(

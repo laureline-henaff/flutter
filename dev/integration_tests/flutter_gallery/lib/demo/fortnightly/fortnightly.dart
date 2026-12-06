@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class FortnightlyDemo extends StatelessWidget {
   const FortnightlyDemo({super.key});
@@ -12,7 +13,7 @@ class FortnightlyDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Fortnightly Demo',
+      title: context.tr('Fortnightly Demo'),
       theme: _fortnightlyTheme,
       home: Scaffold(
         body: Stack(
@@ -52,7 +53,7 @@ class ShortAppBar extends StatelessWidget {
           children: <Widget>[
             IconButton(
               icon: const Icon(Icons.arrow_back),
-              tooltip: 'Back',
+              tooltip: context.tr('Back'),
               onPressed: onBackPressed,
             ),
             const SizedBox(width: 12),
@@ -115,8 +116,7 @@ over water meant for the whole central valley of California? The story will shoc
                   children: <Widget>[
                     Row(
                       children: <Widget>[
-                        Text(
-                          'US',
+                        Text(context.tr('US'),
                           style: textTheme.labelSmall,
                         ),
                         Text(
@@ -124,21 +124,18 @@ over water meant for the whole central valley of California? The story will shoc
                           // TODO(larche): Replace textTheme.headline2.color with a ColorScheme value when known.
                           style: textTheme.labelSmall!.apply(color: textTheme.displayMedium!.color),
                         ),
-                        Text(
-                          'CULTURE',
+                        Text(context.tr('CULTURE'),
                           style: textTheme.labelSmall,
                         ),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      'Quince for Wisdom, Persimmon for Luck, Pomegranate for Love',
+                    Text(context.tr('Quince for Wisdom, Persimmon for Luck, Pomegranate for Love'),
                       style: textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      'How these crazy fruits sweetened our hearts, relationships, '
-                          'and puffed pastries',
+                    Text(context.tr('How these crazy fruits sweetened our hearts, relationships, '
+                          'and puffed pastries'),
                       style: textTheme.bodyMedium,
                     ),
                     Padding(
@@ -153,14 +150,12 @@ over water meant for the whole central valley of California? The story will shoc
                             radius: 20,
                           ),
                           const SizedBox(width: 12),
-                          Text(
-                            'by',
+                          Text(context.tr('by'),
                             style: textTheme.displayMedium,
                           ),
                           const SizedBox(width: 4),
-                          const Text(
-                            'Connor Eghan',
-                            style: TextStyle(
+                          Text(context.tr('Connor Eghan'),
+                            style: const TextStyle(
                               fontFamily: 'Merriweather',
                               fontSize: 18,
                               fontWeight: FontWeight.w500,

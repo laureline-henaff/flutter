@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'i18n/stock_strings.dart';
 import 'stock_arrow.dart';
 import 'stock_data.dart';
 
@@ -24,6 +25,7 @@ class _StockSymbolView extends StatelessWidget {
       changeInPrice = '+$changeInPrice';
     }
 
+    final StockStrings strings = StockStrings.of(context);
     final TextStyle headings = Theme.of(context).textTheme.bodyLarge!;
     return Container(
       padding: const EdgeInsets.all(20.0),
@@ -41,12 +43,12 @@ class _StockSymbolView extends StatelessWidget {
               arrow,
             ],
           ),
-          Text('Last Sale', style: headings),
+          Text(strings.lastSale, style: headings),
           Text('$lastSale ($changeInPrice)'),
           Container(
             height: 8.0
           ),
-          Text('Market Cap', style: headings),
+          Text(strings.marketCap, style: headings),
           Text(stock.marketCap),
           Container(
             height: 8.0
@@ -54,10 +56,10 @@ class _StockSymbolView extends StatelessWidget {
           RichText(
             text: TextSpan(
               style: DefaultTextStyle.of(context).style.merge(const TextStyle(fontSize: 8.0)),
-              text: 'Prices may be delayed by ',
-              children: const <TextSpan>[
-                TextSpan(text: 'several', style: TextStyle(fontStyle: FontStyle.italic)),
-                TextSpan(text: ' years.'),
+              text: strings.pricesDelayedPrefix,
+              children: <TextSpan>[
+                TextSpan(text: strings.pricesDelayedEmphasis, style: const TextStyle(fontStyle: FontStyle.italic)),
+                TextSpan(text: strings.pricesDelayedSuffix),
               ],
             ),
           ),
@@ -106,7 +108,7 @@ class StockSymbolPage extends StatelessWidget {
                       ),
                     ) : Padding(
                         padding: const EdgeInsets.all(20.0),
-                        child: Center(child: Text('$symbol not found')),
+                        child: Center(child: Text(StockStrings.of(context).symbolNotFound(symbol))),
                     ),
                   crossFadeState: stock == null && stocks.loading ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                 ),

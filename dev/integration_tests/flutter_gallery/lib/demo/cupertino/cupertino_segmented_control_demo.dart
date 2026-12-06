@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const Color _kKeyUmbraOpacity = Color(0x33000000); // alpha = 0.2
 const Color _kKeyPenumbraOpacity = Color(0x24000000); // alpha = 0.14
@@ -20,10 +21,10 @@ class CupertinoSegmentedControlDemo extends StatefulWidget {
 }
 
 class _CupertinoSegmentedControlDemoState extends State<CupertinoSegmentedControlDemo> {
-  final Map<int, Widget> children = const <int, Widget>{
-    0: Text('Small'),
-    1: Text('Medium'),
-    2: Text('Large'),
+  Map<int, Widget> get children => <int, Widget>{
+    0: Text(context.tr('Small')),
+    1: Text(context.tr('Medium')),
+    2: Text(context.tr('Large')),
   };
 
   final Map<int, Widget> icons = const <int, Widget>{
@@ -56,7 +57,7 @@ class _CupertinoSegmentedControlDemoState extends State<CupertinoSegmentedContro
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Segmented Control'),
+        middle: Text(context.tr('Segmented Control')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.

@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class SliderDemo extends StatefulWidget {
   const SliderDemo({super.key});
@@ -206,8 +207,8 @@ class _SliderDemoState extends State<SliderDemo> {
       ),
     ];
 
-    return const TabbedComponentDemoScaffold(
-      title: 'Sliders',
+    return TabbedComponentDemoScaffold(
+      title: context.tr('Sliders'),
       demos: demos,
       isScrollable: false,
       showExampleCodeAction: false,
@@ -239,7 +240,7 @@ class _SlidersState extends State<_Sliders> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Semantics(
-                label: 'Editable numerical value',
+                label: context.tr('Editable numerical value'),
                 child: SizedBox(
                   width: 64,
                   height: 48,
@@ -270,14 +271,14 @@ class _SlidersState extends State<_Sliders> {
                   });
                 },
               ),
-              const Text('Continuous with Editable Numerical Value'),
+              Text(context.tr('Continuous with Editable Numerical Value')),
             ],
           ),
-          const Column(
+          Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Slider.adaptive(value: 0.25, onChanged: null),
-              Text('Disabled'),
+              const Slider.adaptive(value: 0.25, onChanged: null),
+              Text(context.tr('Disabled')),
             ],
           ),
           Column(
@@ -294,7 +295,7 @@ class _SlidersState extends State<_Sliders> {
                   });
                 },
               ),
-              const Text('Discrete'),
+              Text(context.tr('Discrete')),
             ],
           ),
           Column(
@@ -326,7 +327,7 @@ class _SlidersState extends State<_Sliders> {
                   },
                 ),
               ),
-              const Text('Discrete with Custom Theme'),
+              Text(context.tr('Discrete with Custom Theme')),
             ],
           ),
         ],
@@ -366,14 +367,14 @@ class _RangeSlidersState extends State<_RangeSliders> {
                   });
                 },
               ),
-              const Text('Continuous'),
+              Text(context.tr('Continuous')),
             ],
           ),
           Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               RangeSlider(values: const RangeValues(0.25, 0.75), onChanged: null),
-              const Text('Disabled'),
+              Text(context.tr('Disabled')),
             ],
           ),
           Column(
@@ -390,7 +391,7 @@ class _RangeSlidersState extends State<_RangeSliders> {
                   });
                 },
               ),
-              const Text('Discrete'),
+              Text(context.tr('Discrete')),
             ],
           ),
           Column(
@@ -419,7 +420,7 @@ class _RangeSlidersState extends State<_RangeSliders> {
                   },
                 ),
               ),
-              const Text('Discrete with Custom Theme'),
+              Text(context.tr('Discrete with Custom Theme')),
             ],
           ),
         ],

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:url_launcher/url_launcher.dart';
+import '../l10n/gallery_localizations.dart';
 
 typedef UpdateUrlFetcher = Future<String?> Function();
 
@@ -48,17 +49,17 @@ class UpdaterState extends State<Updater> {
     final TextStyle dialogTextStyle =
         theme.textTheme.titleMedium!.copyWith(color: theme.textTheme.bodySmall!.color);
     return AlertDialog(
-      title: const Text('Update Flutter Gallery?'),
-      content: Text('A newer version is available.', style: dialogTextStyle),
+      title: Text(context.tr('Update Flutter Gallery?')),
+      content: Text(context.tr('A newer version is available.'), style: dialogTextStyle),
       actions: <Widget>[
         TextButton(
-          child: const Text('NO THANKS'),
+          child: Text(context.tr('NO THANKS')),
           onPressed: () {
             Navigator.pop(context, false);
           },
         ),
         TextButton(
-          child: const Text('UPDATE'),
+          child: Text(context.tr('UPDATE')),
           onPressed: () {
             Navigator.pop(context, true);
           },

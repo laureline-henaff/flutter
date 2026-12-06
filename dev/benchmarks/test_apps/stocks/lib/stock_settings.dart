@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import 'i18n/stock_strings.dart';
 import 'stock_types.dart';
 
 class StockSettings extends StatefulWidget {
@@ -68,17 +69,17 @@ class StockSettingsState extends State<StockSettings> {
           context: context,
           builder: (BuildContext context) {
             return AlertDialog(
-              title: const Text('Change mode?'),
-              content: const Text('Optimistic mode means everything is awesome. Are you sure you can handle that?'),
+              title: Text(StockStrings.of(context).changeModeTitle),
+              content: Text(StockStrings.of(context).optimisticModeWarning),
               actions: <Widget>[
                 TextButton(
-                  child: const Text('NO THANKS'),
+                  child: Text(StockStrings.of(context).noThanks),
                   onPressed: () {
                     Navigator.pop(context, false);
                   },
                 ),
                 TextButton(
-                  child: const Text('AGREE'),
+                  child: Text(StockStrings.of(context).agree),
                   onPressed: () {
                     Navigator.pop(context, true);
                   },
@@ -96,7 +97,7 @@ class StockSettingsState extends State<StockSettings> {
 
   AppBar buildAppBar(BuildContext context) {
     return AppBar(
-      title: const Text('Settings'),
+      title: Text(StockStrings.of(context).settings),
     );
   }
 
@@ -104,7 +105,7 @@ class StockSettingsState extends State<StockSettings> {
     final List<Widget> rows = <Widget>[
       ListTile(
         leading: const Icon(Icons.thumb_up),
-        title: const Text('Everything is awesome'),
+        title: Text(StockStrings.of(context).everythingIsAwesome),
         onTap: _confirmOptimismChange,
         trailing: Checkbox(
           value: widget.configuration.stockMode == StockMode.optimistic,
@@ -113,7 +114,7 @@ class StockSettingsState extends State<StockSettings> {
       ),
       ListTile(
         leading: const Icon(Icons.backup),
-        title: const Text('Back up stock list to the cloud'),
+        title: Text(StockStrings.of(context).backUpToCloud),
         onTap: () { _handleBackupChanged(!(widget.configuration.backupMode == BackupMode.enabled)); },
         trailing: Switch(
           value: widget.configuration.backupMode == BackupMode.enabled,
@@ -122,7 +123,7 @@ class StockSettingsState extends State<StockSettings> {
       ),
       ListTile(
         leading: const Icon(Icons.picture_in_picture),
-        title: const Text('Show rendering performance overlay'),
+        title: Text(StockStrings.of(context).showPerformanceOverlay),
         onTap: () { _handleShowPerformanceOverlayChanged(!widget.configuration.showPerformanceOverlay); },
         trailing: Switch(
           value: widget.configuration.showPerformanceOverlay,
@@ -131,7 +132,7 @@ class StockSettingsState extends State<StockSettings> {
       ),
       ListTile(
         leading: const Icon(Icons.accessibility),
-        title: const Text('Show semantics overlay'),
+        title: Text(StockStrings.of(context).showSemanticsOverlay),
         onTap: () { _handleShowSemanticsDebuggerChanged(!widget.configuration.showSemanticsDebugger); },
         trailing: Switch(
           value: widget.configuration.showSemanticsDebugger,

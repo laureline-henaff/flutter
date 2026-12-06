@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _checkboxText =
   'Checkboxes allow the user to select multiple options from a set. '
@@ -64,7 +65,7 @@ class _SelectionControlsDemoState extends State<SelectionControlsDemo> {
     ];
 
     return TabbedComponentDemoScaffold(
-      title: 'Selection controls',
+      title: context.tr('Selection controls'),
       demos: demos,
     );
   }
@@ -91,7 +92,7 @@ class _SelectionControlsDemoState extends State<SelectionControlsDemo> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Semantics(
-                label: 'Checkbox A',
+                label: context.tr('Checkbox A'),
                 child: Checkbox(
                   value: checkboxValueA,
                   onChanged: (bool? value) {
@@ -102,7 +103,7 @@ class _SelectionControlsDemoState extends State<SelectionControlsDemo> {
                 ),
               ),
               Semantics(
-                label: 'Checkbox B',
+                label: context.tr('Checkbox B'),
                 child: Checkbox(
                   value: checkboxValueB,
                   onChanged: (bool? value) {
@@ -113,7 +114,7 @@ class _SelectionControlsDemoState extends State<SelectionControlsDemo> {
                 ),
               ),
               Semantics(
-                label: 'Checkbox C',
+                label: context.tr('Checkbox C'),
                 child: Checkbox(
                   value: checkboxValueC,
                   tristate: true,

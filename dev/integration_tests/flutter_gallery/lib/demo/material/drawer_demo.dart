@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _kAsset0 = 'people/square/trevor.png';
 const String _kAsset1 = 'people/square/stella.png';
@@ -75,8 +76,8 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
 
   void _showNotImplementedMessage() {
     Navigator.pop(context); // Dismiss the drawer.
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-      content: Text("The drawer's items don't do anything"),
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(context.tr("The drawer's items don't do anything")),
     ));
   }
 
@@ -89,20 +90,20 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
         leading: IconButton(
           icon: Icon(_backIcon()),
           alignment: Alignment.centerLeft,
-          tooltip: 'Back',
+          tooltip: context.tr('Back'),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
-        title: const Text('Navigation drawer'),
+        title: Text(context.tr('Navigation drawer')),
         actions: <Widget>[MaterialDemoDocumentationButton(DrawerDemo.routeName)],
       ),
       drawer: Drawer(
         child: Column(
           children: <Widget>[
             UserAccountsDrawerHeader(
-              accountName: const Text('Trevor Widget'),
-              accountEmail: const Text('trevor.widget@example.com'),
+              accountName: Text(context.tr('Trevor Widget')),
+              accountEmail: Text(context.tr('trevor.widget@example.com')),
               currentAccountPicture: const CircleAvatar(
                 backgroundImage: AssetImage(
                   _kAsset0,
@@ -116,7 +117,7 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
                     _onOtherAccountsTap(context);
                   },
                   child: Semantics(
-                    label: 'Switch to Account B',
+                    label: context.tr('Switch to Account B'),
                     child: const CircleAvatar(
                       backgroundImage: AssetImage(
                         _kAsset1,
@@ -131,7 +132,7 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
                     _onOtherAccountsTap(context);
                   },
                   child: Semantics(
-                    label: 'Switch to Account C',
+                    label: context.tr('Switch to Account C'),
                     child: const CircleAvatar(
                       backgroundImage: AssetImage(
                         _kAsset2,
@@ -188,12 +189,12 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
                               children: <Widget>[
                                 ListTile(
                                   leading: const Icon(Icons.add),
-                                  title: const Text('Add account'),
+                                  title: Text(context.tr('Add account')),
                                   onTap: _showNotImplementedMessage,
                                 ),
                                 ListTile(
                                   leading: const Icon(Icons.settings),
-                                  title: const Text('Manage accounts'),
+                                  title: Text(context.tr('Manage accounts')),
                                   onTap: _showNotImplementedMessage,
                                 ),
                               ],
@@ -216,7 +217,7 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
           },
           child: Semantics(
             button: true,
-            label: 'Open drawer',
+            label: context.tr('Open drawer'),
             excludeSemantics: true,
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -236,7 +237,7 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(top: 8.0),
-                  child: Text('Tap here to open the drawer',
+                  child: Text(context.tr('Tap here to open the drawer'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -253,10 +254,10 @@ class _DrawerDemoState extends State<DrawerDemo> with TickerProviderStateMixin {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: const Text('Account switching not implemented.'),
+          title: Text(context.tr('Account switching not implemented.')),
           actions: <Widget>[
             TextButton(
-              child: const Text('OK'),
+              child: Text(context.tr('OK')),
               onPressed: () {
                 Navigator.pop(context);
               },

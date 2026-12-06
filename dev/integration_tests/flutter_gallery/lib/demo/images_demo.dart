@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../gallery/demo.dart';
+import '../l10n/gallery_localizations.dart';
 
 class ImagesDemo extends StatelessWidget {
   const ImagesDemo({super.key});
@@ -14,14 +15,14 @@ class ImagesDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TabbedComponentDemoScaffold(
-      title: 'Animated images',
+      title: context.tr('Animated images'),
       demos: <ComponentDemoTabData>[
         ComponentDemoTabData(
           tabName: 'WEBP',
           description: '',
           exampleCodeTag: 'animated_image',
           demoWidget: Semantics(
-            label: 'Example of animated WEBP',
+            label: context.tr('Example of animated WEBP'),
             child: Image.asset(
               'animated_images/animated_flutter_stickers.webp',
               package: 'flutter_gallery_assets',
@@ -33,7 +34,7 @@ class ImagesDemo extends StatelessWidget {
           description: '',
           exampleCodeTag: 'animated_image',
           demoWidget: Semantics(
-            label: 'Example of animated GIF',
+            label: context.tr('Example of animated GIF'),
             child: Image.asset(
               'animated_images/animated_flutter_lgtm.gif',
               package: 'flutter_gallery_assets',

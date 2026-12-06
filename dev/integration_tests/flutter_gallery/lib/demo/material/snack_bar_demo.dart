@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _text1 =
   'Snackbars provide lightweight feedback about an operation by '
@@ -37,20 +38,20 @@ class _SnackBarDemoState extends State<SnackBarDemo> {
       child: ListView(
         padding: const EdgeInsets.all(24.0),
         children: <Widget>[
-          const Text(_text1),
-          const Text(_text2),
+          Text(context.tr(_text1)),
+          Text(context.tr(_text2)),
           Center(
             child: ElevatedButton(
-              child: const Text('SHOW A SNACKBAR'),
+              child: Text(context.tr('SHOW A SNACKBAR')),
               onPressed: () {
                 final int thisSnackBarIndex = _snackBarIndex++;
                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                  content: Text('This is snackbar #$thisSnackBarIndex.'),
+                  content: Text(context.tr('This is snackbar #{index}.', <String, Object>{'index': thisSnackBarIndex})),
                   action: SnackBarAction(
-                    label: 'ACTION',
+                    label: context.tr('ACTION'),
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: Text("You pressed snackbar $thisSnackBarIndex's action."),
+                        content: Text(context.tr("You pressed snackbar {index}'s action.", <String, Object>{'index': thisSnackBarIndex})),
                       ));
                     },
                   ),
@@ -58,7 +59,7 @@ class _SnackBarDemoState extends State<SnackBarDemo> {
               },
             ),
           ),
-          const Text(_text3),
+          Text(context.tr(_text3)),
         ]
         .map<Widget>((Widget child) {
           return Container(
@@ -75,7 +76,7 @@ class _SnackBarDemoState extends State<SnackBarDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Snackbar'),
+        title: Text(context.tr('Snackbar')),
         actions: <Widget>[MaterialDemoDocumentationButton(SnackBarDemo.routeName)],
       ),
       body: Builder(
@@ -84,7 +85,7 @@ class _SnackBarDemoState extends State<SnackBarDemo> {
         builder: buildBody
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: 'Create',
+        tooltip: context.tr('Create'),
         child: const Icon(Icons.add),
         onPressed: () {
           print('Floating Action Button was pressed');

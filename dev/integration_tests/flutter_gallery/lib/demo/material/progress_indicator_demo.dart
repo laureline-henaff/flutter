@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class ProgressIndicatorDemo extends StatefulWidget {
   const ProgressIndicatorDemo({super.key});
@@ -107,7 +108,7 @@ class _ProgressIndicatorDemoState extends State<ProgressIndicatorDemo> with Sing
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Progress indicators'),
+        title: Text(context.tr('Progress indicators')),
         actions: <Widget>[MaterialDemoDocumentationButton(ProgressIndicatorDemo.routeName)],
       ),
       body: Center(

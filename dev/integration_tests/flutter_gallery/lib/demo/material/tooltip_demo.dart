@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _introText =
   'Tooltips are short identifying messages that briefly appear in response to '
@@ -21,7 +22,7 @@ class TooltipDemo extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tooltips'),
+        title: Text(context.tr('Tooltips')),
         actions: <Widget>[MaterialDemoDocumentationButton(routeName)],
       ),
       body: Builder(
@@ -34,16 +35,16 @@ class TooltipDemo extends StatelessWidget {
                 Text(_introText, style: theme.textTheme.titleMedium),
                 Row(
                   children: <Widget>[
-                    Text('Long press the ', style: theme.textTheme.titleMedium),
+                    Text(context.tr('Long press the '), style: theme.textTheme.titleMedium),
                     Tooltip(
-                      message: 'call icon',
+                      message: context.tr('call icon'),
                       child: Icon(
                         Icons.call,
                         size: 18.0,
                         color: theme.iconTheme.color,
                       ),
                     ),
-                    Text(' icon.', style: theme.textTheme.titleMedium),
+                    Text(context.tr(' icon.'), style: theme.textTheme.titleMedium),
                   ],
                 ),
                 Center(
@@ -51,10 +52,10 @@ class TooltipDemo extends StatelessWidget {
                     iconSize: 48.0,
                     icon: const Icon(Icons.call),
                     color: theme.iconTheme.color,
-                    tooltip: 'Place a phone call',
+                    tooltip: context.tr('Place a phone call'),
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                         content: Text('That was an ordinary tap.'),
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                         content: Text(context.tr('That was an ordinary tap.')),
                       ));
                     },
                   ),

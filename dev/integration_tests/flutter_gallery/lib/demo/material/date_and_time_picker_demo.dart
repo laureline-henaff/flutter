@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class _InputDropdown extends StatelessWidget {
   const _InputDropdown({
@@ -131,7 +132,7 @@ class _DateAndTimePickerDemoState extends State<DateAndTimePickerDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Date and time pickers'),
+        title: Text(context.tr('Date and time pickers')),
         actions: <Widget>[MaterialDemoDocumentationButton(DateAndTimePickerDemo.routeName)],
       ),
       body: DropdownButtonHideUnderline(
@@ -143,20 +144,20 @@ class _DateAndTimePickerDemoState extends State<DateAndTimePickerDemo> {
             children: <Widget>[
               TextField(
                 enabled: true,
-                decoration: const InputDecoration(
-                  labelText: 'Event name',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: context.tr('Event name'),
+                  border: const OutlineInputBorder(),
                 ),
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               TextField(
-                decoration: const InputDecoration(
-                  labelText: 'Location',
+                decoration: InputDecoration(
+                  labelText: context.tr('Location'),
                 ),
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: 20.0),
               ),
               _DateTimePicker(
-                labelText: 'From',
+                labelText: context.tr('From'),
                 selectedDate: _fromDate,
                 selectedTime: _fromTime,
                 selectDate: (DateTime date) {
@@ -171,7 +172,7 @@ class _DateAndTimePickerDemoState extends State<DateAndTimePickerDemo> {
                 },
               ),
               _DateTimePicker(
-                labelText: 'To',
+                labelText: context.tr('To'),
                 selectedDate: _toDate,
                 selectedTime: _toTime,
                 selectDate: (DateTime date) {
@@ -187,9 +188,9 @@ class _DateAndTimePickerDemoState extends State<DateAndTimePickerDemo> {
               ),
               const SizedBox(height: 8.0),
               InputDecorator(
-                decoration: const InputDecoration(
-                  labelText: 'Activity',
-                  hintText: 'Choose an activity',
+                decoration: InputDecoration(
+                  labelText: context.tr('Activity'),
+                  hintText: context.tr('Choose an activity'),
                   contentPadding: EdgeInsets.zero,
                 ),
                 isEmpty: _activity == null,

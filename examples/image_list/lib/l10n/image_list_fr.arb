@@ -1,0 +1,6 @@
+{
+  "appTitle": "Démo Flutter",
+  "homePageTitle": "Page d'accueil de la démo Flutter",
+  "buttonPushedCount": "Nombre de fois où vous avez appuyé sur le bouton :",
+  "increment": "Incrémenter"
+}

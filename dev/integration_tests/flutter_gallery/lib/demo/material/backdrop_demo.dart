@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../l10n/gallery_localizations.dart';
 
 // This demo displays one Category at a time. The backdrop show a list
 // of all of the categories and the selected category is displayed
@@ -188,7 +189,7 @@ class BackdropPanel extends StatelessWidget {
               child: DefaultTextStyle(
                 style: theme.textTheme.titleMedium!,
                 child: Tooltip(
-                  message: 'Tap to dismiss',
+                  message: context.tr('Tap to dismiss'),
                   child: title,
                 ),
               ),
@@ -223,14 +224,14 @@ class BackdropTitle extends AnimatedWidget {
               parent: ReverseAnimation(animation),
               curve: const Interval(0.5, 1.0),
             ).value,
-            child: const Text('Select a Category'),
+            child: Text(context.tr('Select a Category')),
           ),
           Opacity(
             opacity: CurvedAnimation(
               parent: animation,
               curve: const Interval(0.5, 1.0),
             ).value,
-            child: const Text('Asset Viewer'),
+            child: Text(context.tr('Asset Viewer')),
           ),
         ],
       ),
@@ -342,7 +343,7 @@ class _BackdropDemoState extends State<BackdropDemo> with SingleTickerProviderSt
           ? Colors.white.withOpacity(0.25)
           : Colors.transparent,
         child: ListTile(
-          title: Text(category.title!),
+          title: Text(context.tr(category.title!)),
           selected: selected,
           onTap: () {
             _changeCategory(category);
@@ -374,7 +375,7 @@ class _BackdropDemoState extends State<BackdropDemo> with SingleTickerProviderSt
               onTap: _toggleBackdropPanelVisibility,
               onVerticalDragUpdate: _handleDragUpdate,
               onVerticalDragEnd: _handleDragEnd,
-              title: Text(_category.title!),
+              title: Text(context.tr(_category.title!)),
               child: CategoryView(category: _category),
             ),
           ),
@@ -396,7 +397,7 @@ class _BackdropDemoState extends State<BackdropDemo> with SingleTickerProviderSt
             onPressed: _toggleBackdropPanelVisibility,
             icon: AnimatedIcon(
               icon: AnimatedIcons.close_menu,
-              semanticLabel: 'close',
+              semanticLabel: context.tr('close'),
               progress: _controller.view,
             ),
           ),

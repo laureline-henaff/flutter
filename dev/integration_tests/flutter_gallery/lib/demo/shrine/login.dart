@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/gallery_localizations.dart';
 import 'colors.dart';
 
 class LoginPage extends StatefulWidget {
@@ -49,8 +50,7 @@ class _LoginPageState extends State<LoginPage> {
               children: <Widget>[
                 Image.asset('packages/shrine_images/diamond.png'),
                 const SizedBox(height: 16.0),
-                Text(
-                  'SHRINE',
+                Text(context.tr('SHRINE'),
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ],
@@ -62,8 +62,8 @@ class _LoginPageState extends State<LoginPage> {
                 decoration: _decoration,
                 child: TextField(
                   controller: _usernameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Username',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Username'),
                   ),
                 ),
               ),
@@ -75,8 +75,8 @@ class _LoginPageState extends State<LoginPage> {
                 decoration: _decoration,
                 child: TextField(
                   controller: _passwordController,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
+                  decoration: InputDecoration(
+                    labelText: context.tr('Password'),
                   ),
                 ),
               ),
@@ -99,7 +99,7 @@ class _LoginPageState extends State<LoginPage> {
                     // of Shrine completely.
                     Navigator.of(context, rootNavigator: true).pop();
                   },
-                  child: Text('CANCEL', style: Theme.of(context).textTheme.bodySmall),
+                  child: Text(context.tr('CANCEL'), style: Theme.of(context).textTheme.bodySmall),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -111,7 +111,7 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: Text('NEXT', style: Theme.of(context).textTheme.bodySmall),
+                  child: Text(context.tr('NEXT'), style: Theme.of(context).textTheme.bodySmall),
                 ),
               ],
             ),

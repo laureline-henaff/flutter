@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoSliderDemo extends StatefulWidget {
   const CupertinoSliderDemo({super.key});
@@ -23,7 +24,7 @@ class _CupertinoSliderDemoState extends State<CupertinoSliderDemo> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Sliders'),
+        middle: Text(context.tr('Sliders')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.

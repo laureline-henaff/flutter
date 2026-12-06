@@ -12,5 +12,201 @@
   "portfolio": "PORTFOLIO",
   "@portfolio": {
     "description": "Label for the Portfolio tab"
+  },
+
+  "notImplementedTitle": "Not Implemented",
+  "@notImplementedTitle": {
+    "description": "Title of the dialog shown for features that do not exist yet"
+  },
+
+  "notImplementedMessage": "This feature has not yet been implemented.",
+  "@notImplementedMessage": {
+    "description": "Body of the dialog shown for features that do not exist yet"
+  },
+
+  "dumpAppToConsoleButton": "DUMP APP TO CONSOLE",
+  "@dumpAppToConsoleButton": {
+    "description": "Button in the not implemented dialog that prints the widget tree to the console"
+  },
+
+  "ohWell": "OH WELL",
+  "@ohWell": {
+    "description": "Button that closes the not implemented dialog"
+  },
+
+  "stockList": "Stock List",
+  "@stockList": {
+    "description": "Drawer item for the list of stocks"
+  },
+
+  "accountBalance": "Account Balance",
+  "@accountBalance": {
+    "description": "Drawer item for the account balance (disabled)"
+  },
+
+  "dumpAppToConsole": "Dump App to Console",
+  "@dumpAppToConsole": {
+    "description": "Drawer item that prints the widget, render, layer and semantics trees to the console"
+  },
+
+  "optimistic": "Optimistic",
+  "@optimistic": {
+    "description": "Drawer item that selects the optimistic stock mode"
+  },
+
+  "pessimistic": "Pessimistic",
+  "@pessimistic": {
+    "description": "Drawer item that selects the pessimistic stock mode"
+  },
+
+  "settings": "Settings",
+  "@settings": {
+    "description": "Drawer item and title of the settings page"
+  },
+
+  "about": "About",
+  "@about": {
+    "description": "Drawer item that opens the about dialog"
+  },
+
+  "search": "Search",
+  "@search": {
+    "description": "Tooltip of the search button"
+  },
+
+  "autorefresh": "Autorefresh",
+  "@autorefresh": {
+    "description": "Menu item that toggles automatic refresh"
+  },
+
+  "refresh": "Refresh",
+  "@refresh": {
+    "description": "Menu item that refreshes the stock list"
+  },
+
+  "increaseAnimationSpeed": "Increase animation speed",
+  "@increaseAnimationSpeed": {
+    "description": "Menu item that makes animations faster"
+  },
+
+  "decreaseAnimationSpeed": "Decrease animation speed",
+  "@decreaseAnimationSpeed": {
+    "description": "Menu item that makes animations slower"
+  },
+
+  "purchasedStock": "Purchased {symbol} for {price}",
+  "@purchasedStock": {
+    "description": "Snack bar message shown after buying a stock",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "AAPL"
+      },
+      "price": {
+        "type": "String",
+        "example": "130.5"
+      }
+    }
+  },
+
+  "buyMore": "BUY MORE",
+  "@buyMore": {
+    "description": "Snack bar action that buys the same stock again"
+  },
+
+  "searchStocks": "Search stocks",
+  "@searchStocks": {
+    "description": "Hint text of the search field"
+  },
+
+  "createCompany": "Create company",
+  "@createCompany": {
+    "description": "Tooltip of the floating action button"
+  },
+
+  "companyName": "Company Name",
+  "@companyName": {
+    "description": "Hint text of the company name field"
+  },
+
+  "demoNotComplete": "(This demo is not yet complete.)",
+  "@demoNotComplete": {
+    "description": "Note shown in the create company sheet"
+  },
+
+  "changeModeTitle": "Change mode?",
+  "@changeModeTitle": {
+    "description": "Title of the dialog confirming the switch to optimistic mode"
+  },
+
+  "optimisticModeWarning": "Optimistic mode means everything is awesome. Are you sure you can handle that?",
+  "@optimisticModeWarning": {
+    "description": "Body of the dialog confirming the switch to optimistic mode"
+  },
+
+  "noThanks": "NO THANKS",
+  "@noThanks": {
+    "description": "Button that refuses the switch to optimistic mode"
+  },
+
+  "agree": "AGREE",
+  "@agree": {
+    "description": "Button that accepts the switch to optimistic mode"
+  },
+
+  "everythingIsAwesome": "Everything is awesome",
+  "@everythingIsAwesome": {
+    "description": "Settings item for the optimistic mode"
+  },
+
+  "backUpToCloud": "Back up stock list to the cloud",
+  "@backUpToCloud": {
+    "description": "Settings item for cloud backup"
+  },
+
+  "showPerformanceOverlay": "Show rendering performance overlay",
+  "@showPerformanceOverlay": {
+    "description": "Settings item for the performance overlay"
+  },
+
+  "showSemanticsOverlay": "Show semantics overlay",
+  "@showSemanticsOverlay": {
+    "description": "Settings item for the semantics overlay"
+  },
+
+  "lastSale": "Last Sale",
+  "@lastSale": {
+    "description": "Heading for the last sale price of a stock"
+  },
+
+  "marketCap": "Market Cap",
+  "@marketCap": {
+    "description": "Heading for the market capitalization of a stock"
+  },
+
+  "pricesDelayedPrefix": "Prices may be delayed by ",
+  "@pricesDelayedPrefix": {
+    "description": "Start of the price delay notice, followed by pricesDelayedEmphasis in italics"
+  },
+
+  "pricesDelayedEmphasis": "several",
+  "@pricesDelayedEmphasis": {
+    "description": "Italic middle part of the price delay notice"
+  },
+
+  "pricesDelayedSuffix": " years.",
+  "@pricesDelayedSuffix": {
+    "description": "End of the price delay notice"
+  },
+
+  "symbolNotFound": "{symbol} not found",
+  "@symbolNotFound": {
+    "description": "Message shown when a stock symbol does not exist",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "AAPL"
+      }
+    }
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 enum LeaveBehindDemoAction {
   reset,
@@ -92,9 +93,9 @@ class LeaveBehindDemoState extends State<LeaveBehindDemo> {
       leaveBehindItems.remove(item);
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('You archived item ${item.index}'),
+      content: Text(context.tr('You archived item {index}', <String, Object?>{'index': item.index})),
       action: SnackBarAction(
-        label: 'UNDO',
+        label: context.tr('UNDO'),
         onPressed: () { handleUndo(item); },
       ),
     ));
@@ -105,9 +106,9 @@ class LeaveBehindDemoState extends State<LeaveBehindDemo> {
       leaveBehindItems.remove(item);
     });
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('You deleted item ${item.index}'),
+      content: Text(context.tr('You deleted item {index}', <String, Object?>{'index': item.index})),
       action: SnackBarAction(
-        label: 'UNDO',
+        label: context.tr('UNDO'),
         onPressed: () { handleUndo(item); },
       ),
     ));
@@ -120,7 +121,7 @@ class LeaveBehindDemoState extends State<LeaveBehindDemo> {
       body = Center(
         child: ElevatedButton(
           onPressed: () => handleDemoAction(LeaveBehindDemoAction.reset),
-          child: const Text('Reset the list'),
+          child: Text(context.tr('Reset the list')),
         ),
       );
     } else {
@@ -142,36 +143,36 @@ class LeaveBehindDemoState extends State<LeaveBehindDemo> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Swipe to dismiss'),
+        title: Text(context.tr('Swipe to dismiss')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(LeaveBehindDemo.routeName),
           PopupMenuButton<LeaveBehindDemoAction>(
             onSelected: handleDemoAction,
             itemBuilder: (BuildContext context) => <PopupMenuEntry<LeaveBehindDemoAction>>[
-              const PopupMenuItem<LeaveBehindDemoAction>(
+              PopupMenuItem<LeaveBehindDemoAction>(
                 value: LeaveBehindDemoAction.reset,
-                child: Text('Reset the list'),
+                child: Text(context.tr('Reset the list')),
               ),
               const PopupMenuDivider(),
               CheckedPopupMenuItem<LeaveBehindDemoAction>(
                 value: LeaveBehindDemoAction.horizontalSwipe,
                 checked: _dismissDirection == DismissDirection.horizontal,
-                child: const Text('Horizontal swipe'),
+                child: Text(context.tr('Horizontal swipe')),
               ),
               CheckedPopupMenuItem<LeaveBehindDemoAction>(
                 value: LeaveBehindDemoAction.leftSwipe,
                 checked: _dismissDirection == DismissDirection.endToStart,
-                child: const Text('Only swipe left'),
+                child: Text(context.tr('Only swipe left')),
               ),
               CheckedPopupMenuItem<LeaveBehindDemoAction>(
                 value: LeaveBehindDemoAction.rightSwipe,
                 checked: _dismissDirection == DismissDirection.startToEnd,
-                child: const Text('Only swipe right'),
+                child: Text(context.tr('Only swipe right')),
               ),
               CheckedPopupMenuItem<LeaveBehindDemoAction>(
                 value: LeaveBehindDemoAction.confirmDismiss,
                 checked: _confirmDismiss,
-                child: const Text('Confirm dismiss'),
+                child: Text(context.tr('Confirm dismiss')),
               ),
             ],
           ),
@@ -210,8 +211,8 @@ class _LeaveBehindListItem extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Semantics(
       customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
-        const CustomSemanticsAction(label: 'Archive'): _handleArchive,
-        const CustomSemanticsAction(label: 'Delete'): _handleDelete,
+        CustomSemanticsAction(label: context.tr('Archive')): _handleArchive,
+        CustomSemanticsAction(label: context.tr('Delete')): _handleDelete,
       },
       child: Dismissible(
         key: ObjectKey(item),
@@ -260,7 +261,7 @@ class _LeaveBehindListItem extends StatelessWidget {
             border: Border(bottom: BorderSide(color: theme.dividerColor)),
           ),
           child: ListTile(
-            title: Text(item.name!),
+            title: Text(context.tr(item.name!)),
             subtitle: Text('${item.subject}\n${item.body}'),
             isThreeLine: true,
           ),
@@ -274,16 +275,16 @@ class _LeaveBehindListItem extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Do you want to $action this item?'),
+          title: Text(context.tr('Do you want to {action} this item?', <String, Object>{'action': context.tr(action)})),
           actions: <Widget>[
             TextButton(
-              child: const Text('Yes'),
+              child: Text(context.tr('Yes')),
               onPressed: () {
                 Navigator.pop(context, true); // showDialog() returns true
               },
             ),
             TextButton(
-              child: const Text('No'),
+              child: Text(context.tr('No')),
               onPressed: () {
                 Navigator.pop(context, false); // showDialog() returns false
               },

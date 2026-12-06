@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 const String _kGalleryAssetsPackage = 'flutter_gallery_assets';
 
@@ -80,7 +81,7 @@ class TravelDestinationItem extends StatelessWidget {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: <Widget>[
-            const SectionTitle(title: 'Normal'),
+            SectionTitle(title: context.tr('Normal')),
             SizedBox(
               height: height,
               child: Card(
@@ -114,7 +115,7 @@ class TappableTravelDestinationItem extends StatelessWidget {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: <Widget>[
-            const SectionTitle(title: 'Tappable'),
+            SectionTitle(title: context.tr('Tappable')),
             SizedBox(
               height: height,
               child: Card(
@@ -167,7 +168,7 @@ class _SelectableTravelDestinationItemState extends State<SelectableTravelDestin
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: <Widget>[
-            const SectionTitle(title: 'Selectable (long press)'),
+            SectionTitle(title: context.tr('Selectable (long press)')),
             SizedBox(
               height: height,
               child: Card(
@@ -276,7 +277,7 @@ class TravelDestinationContent extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    destination.title,
+                    context.tr(destination.title),
                     style: titleStyle,
                   ),
                 ),
@@ -298,12 +299,12 @@ class TravelDestinationContent extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: Text(
-                    destination.description,
+                    context.tr(destination.description),
                     style: descriptionStyle.copyWith(color: Colors.black54),
                   ),
                 ),
                 Text(destination.city),
-                Text(destination.location),
+                Text(context.tr(destination.location)),
               ],
             ),
           ),
@@ -319,12 +320,12 @@ class TravelDestinationContent extends StatelessWidget {
                 TextButton(
                   style: textButtonStyle,
                   onPressed: () { print('pressed'); },
-                  child: Text('SHARE', semanticsLabel: 'Share ${destination.title}'),
+                  child: Text(context.tr('SHARE'), semanticsLabel: context.tr('Share {title}', <String, Object>{'title': context.tr(destination.title)})),
                 ),
                 TextButton(
                   style: textButtonStyle,
                   onPressed: () { print('pressed'); },
-                  child: Text('EXPLORE', semanticsLabel: 'Explore ${destination.title}'),
+                  child: Text(context.tr('EXPLORE'), semanticsLabel: context.tr('Explore {title}', <String, Object>{'title': context.tr(destination.title)})),
                 ),
               ],
             ),
@@ -350,13 +351,13 @@ class _CardsDemoState extends State<CardsDemo> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cards'),
+        title: Text(context.tr('Cards')),
         actions: <Widget>[
           MaterialDemoDocumentationButton(CardsDemo.routeName),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.sentiment_very_satisfied,
-              semanticLabel: 'update shape',
+              semanticLabel: context.tr('update shape'),
             ),
             onPressed: () {
               setState(() {

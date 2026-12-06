@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 // Each TabBarView contains a _Page and for each _Page there is a list
 // of _CardData objects. Each _CardData object is displayed by a _CardItem.
@@ -125,7 +126,7 @@ class _CardDataItem extends StatelessWidget {
             ),
             Center(
               child: Text(
-                data!.title!,
+                context.tr(data!.title!),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
@@ -152,14 +153,14 @@ class TabsDemo extends StatelessWidget {
               SliverOverlapAbsorber(
                 handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 sliver: SliverAppBar(
-                  title: const Text('Tabs and scrolling'),
+                  title: Text(context.tr('Tabs and scrolling')),
                   actions: <Widget>[MaterialDemoDocumentationButton(routeName)],
                   pinned: true,
                   expandedHeight: 150.0,
                   forceElevated: innerBoxIsScrolled,
                   bottom: TabBar(
                     tabs: _allPages.keys.map<Widget>(
-                      (_Page page) => Tab(text: page.label),
+                      (_Page page) => Tab(text: context.tr(page.label!)),
                     ).toList(),
                   ),
                 ),

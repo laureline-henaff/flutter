@@ -21,4 +21,16 @@ void main() {
     await tester.pump();
     expect(find.text('MERCADO'), findsOneWidget);
   });
+
+  testWidgets('French locale', (WidgetTester tester) async {
+    stocks.main();
+    await tester.pump();
+    await tester.binding.setLocale('fr', '');
+    await tester.pump();
+
+    expect(find.text('MARCHÉ'), findsOneWidget);
+    expect(find.text('PORTEFEUILLE'), findsOneWidget);
+    expect(find.byTooltip('Rechercher'), findsOneWidget);
+    expect(find.byTooltip('Créer une entreprise'), findsOneWidget);
+  });
 }

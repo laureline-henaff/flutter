@@ -5,6 +5,7 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../gallery/demo.dart';
+import '../../l10n/gallery_localizations.dart';
 
 class CupertinoAlertDemo extends StatefulWidget {
   const CupertinoAlertDemo({super.key});
@@ -44,7 +45,7 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       navigationBar: CupertinoNavigationBar(
-        middle: const Text('Alerts'),
+        middle: Text(context.tr('Alerts')),
         // We're specifying a back label here because the previous page is a
         // Material page. CupertinoPageRoutes could auto-populate these back
         // labels.
@@ -66,25 +67,25 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
                         + MediaQuery.of(context).padding,
                     children: <Widget>[
                       CupertinoButton.filled(
-                        child: const Text('Alert'),
+                        child: Text(context.tr('Alert')),
                         onPressed: () => _onAlertPress(context),
                       ),
                       const Padding(padding: EdgeInsets.all(8.0)),
                       CupertinoButton.filled(
                         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 36.0),
-                        child: const Text('Alert with Title'),
+                        child: Text(context.tr('Alert with Title')),
                         onPressed: () => _onAlertWithTitlePress(context),
                       ),
                       const Padding(padding: EdgeInsets.all(8.0)),
                       CupertinoButton.filled(
                         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 36.0),
-                        child: const Text('Alert with Buttons'),
+                        child: Text(context.tr('Alert with Buttons')),
                         onPressed: () => _onAlertWithButtonsPress(context),
                       ),
                       const Padding(padding: EdgeInsets.all(8.0)),
                       CupertinoButton.filled(
                         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 36.0),
-                        child: const Text('Alert Buttons Only'),
+                        child: Text(context.tr('Alert Buttons Only')),
                         onPressed: () {
                           showDemoDialog(
                             context: context,
@@ -95,7 +96,7 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
                       const Padding(padding: EdgeInsets.all(8.0)),
                       CupertinoButton.filled(
                         padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 36.0),
-                        child: const Text('Action Sheet'),
+                        child: Text(context.tr('Action Sheet')),
                         onPressed: () => _onActionSheetPress(context),
                       ),
                     ],
@@ -104,7 +105,7 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
                 if (lastSelectedValue != null)
                   Positioned(
                     bottom: 32.0,
-                    child: Text('You selected: $lastSelectedValue'),
+                    child: Text(context.tr('You selected: {value}', <String, Object>{'value': context.tr(lastSelectedValue!)})),
                   ),
               ],
             );
@@ -118,16 +119,16 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
     showDemoDialog(
       context: context,
       child: CupertinoAlertDialog(
-        title: const Text('Discard draft?'),
+        title: Text(context.tr('Discard draft?')),
         actions: <Widget>[
           CupertinoDialogAction(
             isDestructiveAction: true,
-            child: const Text('Discard'),
+            child: Text(context.tr('Discard')),
             onPressed: () => Navigator.pop(context, 'Discard'),
           ),
           CupertinoDialogAction(
             isDefaultAction: true,
-            child: const Text('Cancel'),
+            child: Text(context.tr('Cancel')),
             onPressed: () => Navigator.pop(context, 'Cancel'),
           ),
         ],
@@ -139,16 +140,16 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
     showDemoDialog(
       context: context,
       child: CupertinoAlertDialog(
-        title: const Text('Allow "Maps" to access your location while you are using the app?'),
-        content: const Text('Your current location will be displayed on the map and used '
-          'for directions, nearby search results, and estimated travel times.'),
+        title: Text(context.tr('Allow "Maps" to access your location while you are using the app?')),
+        content: Text(context.tr('Your current location will be displayed on the map and used '
+          'for directions, nearby search results, and estimated travel times.')),
         actions: <Widget>[
           CupertinoDialogAction(
-            child: const Text("Don't Allow"),
+            child: Text(context.tr("Don't Allow")),
             onPressed: () => Navigator.pop(context, 'Disallow'),
           ),
           CupertinoDialogAction(
-            child: const Text('Allow'),
+            child: Text(context.tr('Allow')),
             onPressed: () => Navigator.pop(context, 'Allow'),
           ),
         ],
@@ -159,11 +160,11 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
   void _onAlertWithButtonsPress(BuildContext context) {
     showDemoDialog(
       context: context,
-      child: const CupertinoDessertDialog(
-        title: Text('Select Favorite Dessert'),
-        content: Text('Please select your favorite type of dessert from the '
+      child: CupertinoDessertDialog(
+        title: Text(context.tr('Select Favorite Dessert')),
+        content: Text(context.tr('Please select your favorite type of dessert from the '
           'list below. Your selection will be used to customize the suggested '
-          'list of eateries in your area.'),
+          'list of eateries in your area.')),
       ),
     );
   }
@@ -172,25 +173,25 @@ class _CupertinoAlertDemoState extends State<CupertinoAlertDemo> {
     showDemoActionSheet(
       context: context,
       child: CupertinoActionSheet(
-        title: const Text('Favorite Dessert'),
-        message: const Text('Please select the best dessert from the options below.'),
+        title: Text(context.tr('Favorite Dessert')),
+        message: Text(context.tr('Please select the best dessert from the options below.')),
         actions: <Widget>[
           CupertinoActionSheetAction(
-            child: const Text('Profiteroles'),
+            child: Text(context.tr('Profiteroles')),
             onPressed: () => Navigator.pop(context, 'Profiteroles'),
           ),
           CupertinoActionSheetAction(
-            child: const Text('Cannolis'),
+            child: Text(context.tr('Cannolis')),
             onPressed: () => Navigator.pop(context, 'Cannolis'),
           ),
           CupertinoActionSheetAction(
-            child: const Text('Trifle'),
+            child: Text(context.tr('Trifle')),
             onPressed: () => Navigator.pop(context, 'Trifle'),
           ),
         ],
         cancelButton: CupertinoActionSheetAction(
           isDefaultAction: true,
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
           onPressed: () => Navigator.pop(context, 'Cancel'),
         ),
       ),
@@ -211,50 +212,50 @@ class CupertinoDessertDialog extends StatelessWidget {
       content: content,
       actions: <Widget>[
         CupertinoDialogAction(
-          child: const Text('Cheesecake'),
+          child: Text(context.tr('Cheesecake')),
           onPressed: () {
             Navigator.pop(context, 'Cheesecake');
           },
         ),
         CupertinoDialogAction(
-          child: const Text('Tiramisu'),
+          child: Text(context.tr('Tiramisu')),
           onPressed: () {
             Navigator.pop(context, 'Tiramisu');
           },
         ),
         CupertinoDialogAction(
-          child: const Text('Apple Pie'),
+          child: Text(context.tr('Apple Pie')),
           onPressed: () {
             Navigator.pop(context, 'Apple Pie');
           },
         ),
         CupertinoDialogAction(
-          child: const Text("Devil's food cake"),
+          child: Text(context.tr("Devil's food cake")),
           onPressed: () {
             Navigator.pop(context, "Devil's food cake");
           },
         ),
         CupertinoDialogAction(
-          child: const Text('Banana Split'),
+          child: Text(context.tr('Banana Split')),
           onPressed: () {
             Navigator.pop(context, 'Banana Split');
           },
         ),
         CupertinoDialogAction(
-          child: const Text('Oatmeal Cookie'),
+          child: Text(context.tr('Oatmeal Cookie')),
           onPressed: () {
             Navigator.pop(context, 'Oatmeal Cookies');
           },
         ),
         CupertinoDialogAction(
-          child: const Text('Chocolate Brownie'),
+          child: Text(context.tr('Chocolate Brownie')),
           onPressed: () {
             Navigator.pop(context, 'Chocolate Brownies');
           },
         ),
         CupertinoDialogAction(
           isDestructiveAction: true,
-          child: const Text('Cancel'),
+          child: Text(context.tr('Cancel')),
           onPressed: () {
             Navigator.pop(context, 'Cancel');
           },
